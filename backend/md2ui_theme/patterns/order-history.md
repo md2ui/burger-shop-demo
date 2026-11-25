@@ -15,26 +15,26 @@ full (`order-status`), or no orders at all (`empty-state`). The include `{{order
 _5 delivered, about $26.72 an order_
 
 - [
-  👨‍🍳 - __Order BS-1042__ ... **$28.40**
+  👨‍🍳 | __Order BS-1042__ ... **$28.40**
   _Today • 4 items • Classic Smash, Crispy Fries and more_ ... ***`Preparing`***
   ](agent:order-status?id=BS-1042)
 - [
-  🏁 - __Order BS-1040__ ... **$30.80**
+  🏁 | __Order BS-1040__ ... **$30.80**
   _Nov 1 • 4 items • Classic Smash, Bacon BBQ and more_ ... **`Delivered`**
   ](agent:order-status?id=BS-1040)
 - [
-  ❌ - __Order BS-1039__ ... **$32.80**
+  ❌ | __Order BS-1039__ ... **$32.80**
   _Oct 27 • 4 items • Smokehouse, Classic Smash and more_ ... __`Cancelled`__
   ](agent:order-status?id=BS-1039)
 - [
-  🏁 - __Order BS-1037__ ... **$19.79**
+  🏁 | __Order BS-1037__ ... **$19.79**
   _Oct 22 • 2 items • Golden Sesame Double, Crispy Fries_ ... **`Delivered`**
   ](agent:order-status?id=BS-1037)
 
 ## Your usual
 
-- ![Crispy Fries](https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?w=200&md2ui.max_width=64&md2ui.aspect_ratio=1:1&md2ui.corner_radius=16) - [`Crispy Fries`](agent:product?id=crispy-fries) : **$3.90** ... ~~__[➖](agent:cart-remove?id=crispy-fries)__~~ - **0** - __[➕](agent:cart-add?id=crispy-fries)__
-- ![Classic Smash](https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=200&md2ui.max_width=64&md2ui.aspect_ratio=1:1&md2ui.corner_radius=16) - [`Classic Smash`](agent:product?id=classic-smash) : `👑 Chef's Pick` : **$9.50** ... ~~__[➖](agent:cart-remove?id=classic-smash)__~~ - **0** - __[➕](agent:cart-add?id=classic-smash)__
+- ![Crispy Fries](https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?w=200&md2ui.max_width=64&md2ui.aspect_ratio=1:1&md2ui.corner_radius=16) | [`Crispy Fries`](agent:product?id=crispy-fries) : **$3.90** ... ~~__[➖](agent:cart-remove?id=crispy-fries)__~~ | **0** | __[➕](agent:cart-add?id=crispy-fries)__
+- ![Classic Smash](https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=200&md2ui.max_width=64&md2ui.aspect_ratio=1:1&md2ui.corner_radius=16) | [`Classic Smash`](agent:product?id=classic-smash) : `👑 Chef's Pick` : **$9.50** ... ~~__[➖](agent:cart-remove?id=classic-smash)__~~ | **0** | __[➕](agent:cart-add?id=classic-smash)__
 
 ## Something new to try
 
@@ -47,9 +47,9 @@ _New on the menu, if you like the Classic Smash_
 +++++
 ](https://images.unsplash.com/photo-1607013251379-e6eecfffe234?w=800&md2ui.aspect_ratio=5:4)
 __Double Cheese & Pickle__ ... ___$12.50___
-**⭐** 4.7 _(86)_ - **⏱️** _15–20 min_
+**⭐** 4.7 _(86)_ | **⏱️** _15–20 min_
 ---
-_940 kcal_ ... ~~__[➖](agent:cart-remove?id=double-pickle)__~~ - **0** - __[➕](agent:cart-add?id=double-pickle)__
+_940 kcal_ ... ~~__[➖](agent:cart-remove?id=double-pickle)__~~ | **0** | __[➕](agent:cart-add?id=double-pickle)__
 ](agent:product?id=double-pickle)
 
 ***

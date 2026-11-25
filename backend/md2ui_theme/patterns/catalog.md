@@ -20,9 +20,9 @@ _Showing 6 of 17 items_
 +++++
 ](https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800&md2ui.aspect_ratio=5:4)
 __Classic Smash__ ... ___$9.50___
-**⭐** 4.8 _(1,240)_ - **⏱️** _15–20 min_
+**⭐** 4.8 _(1,240)_ | **⏱️** _15–20 min_
 ---
-_690 kcal_ ... ~~__[➖](agent:cart-remove?id=classic-smash)__~~ - **0** - __[➕](agent:cart-add?id=classic-smash)__
+_690 kcal_ ... ~~__[➖](agent:cart-remove?id=classic-smash)__~~ | **0** | __[➕](agent:cart-add?id=classic-smash)__
 ](agent:product?id=classic-smash)
 
 ### 
@@ -32,9 +32,9 @@ _690 kcal_ ... ~~__[➖](agent:cart-remove?id=classic-smash)__~~ - **0** - __[�
 +++++
 ](https://images.unsplash.com/photo-1572802419224-296b0aeee0d9?w=800&md2ui.aspect_ratio=5:4)
 __Triple Stack__ ... ___$14.90___
-**⭐** 4.9 _(312)_ - **⏱️** _20–25 min_
+**⭐** 4.9 _(312)_ | **⏱️** _20–25 min_
 ---
-_1,180 kcal_ ... ~~__[➖](agent:cart-remove?id=triple-stack)__~~ - **0** - __[➕](agent:cart-add?id=triple-stack)__
+_1,180 kcal_ ... ~~__[➖](agent:cart-remove?id=triple-stack)__~~ | **0** | __[➕](agent:cart-add?id=triple-stack)__
 ](agent:product?id=triple-stack)
 
 ### 
@@ -44,9 +44,9 @@ _1,180 kcal_ ... ~~__[➖](agent:cart-remove?id=triple-stack)__~~ - **0** - __[�
 +++++
 ](https://images.unsplash.com/photo-1607013251379-e6eecfffe234?w=800&md2ui.aspect_ratio=5:4)
 __Double Cheese & Pickle__ ... ___$12.50___
-**⭐** 4.7 _(86)_ - **⏱️** _15–20 min_
+**⭐** 4.7 _(86)_ | **⏱️** _15–20 min_
 ---
-_940 kcal_ ... __[➖](agent:cart-remove?id=double-pickle)__ - **2** - __[➕](agent:cart-add?id=double-pickle)__
+_940 kcal_ ... __[➖](agent:cart-remove?id=double-pickle)__ | **2** | __[➕](agent:cart-add?id=double-pickle)__
 ](agent:product?id=double-pickle)
 
 ### 
@@ -55,10 +55,10 @@ _940 kcal_ ... __[➖](agent:cart-remove?id=double-pickle)__ - **2** - __[➕](a
 `🔥 Offer` ... __[🤍](agent:like?id=bacon-bbq)__
 +++++
 ](https://images.unsplash.com/photo-1586190848861-99aa4a171e90?w=800&md2ui.aspect_ratio=5:4)
-__Bacon BBQ__ ... ~~$13.90~~ - ___$11.90___
-**⭐** 4.6 _(958)_ - **⏱️** _20–25 min_
+__Bacon BBQ__ ... ~~$13.90~~ | ___$11.90___
+**⭐** 4.6 _(958)_ | **⏱️** _20–25 min_
 ---
-_880 kcal_ ... ~~__[➖](agent:cart-remove?id=bacon-bbq)__~~ - **0** - __[➕](agent:cart-add?id=bacon-bbq)__
+_880 kcal_ ... ~~__[➖](agent:cart-remove?id=bacon-bbq)__~~ | **0** | __[➕](agent:cart-add?id=bacon-bbq)__
 ](agent:product?id=bacon-bbq)
 
 ### 
@@ -68,9 +68,9 @@ _880 kcal_ ... ~~__[➖](agent:cart-remove?id=bacon-bbq)__~~ - **0** - __[➕](a
 +++++
 ](https://images.unsplash.com/photo-1610440042657-612c34d95e9f?w=800&md2ui.aspect_ratio=5:4)
 __Golden Sesame Double__ ... ___$12.90___
-**⭐** 4.8 _(604)_ - **⏱️** _15–20 min_
+**⭐** 4.8 _(604)_ | **⏱️** _15–20 min_
 ---
-_980 kcal_ ... ~~__[➖](agent:cart-remove?id=golden-sesame)__~~ - **0** - __[➕](agent:cart-add?id=golden-sesame)__
+_980 kcal_ ... ~~__[➖](agent:cart-remove?id=golden-sesame)__~~ | **0** | __[➕](agent:cart-add?id=golden-sesame)__
 ](agent:product?id=golden-sesame)
 
 ### 
@@ -80,9 +80,9 @@ _980 kcal_ ... ~~__[➖](agent:cart-remove?id=golden-sesame)__~~ - **0** - __[�
 +++++
 ](https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=800&md2ui.aspect_ratio=5:4)
 __Garden Deluxe__ ... ___$10.50___
-**⭐** 4.5 _(421)_ - **⏱️** _15–20 min_
+**⭐** 4.5 _(421)_ | **⏱️** _15–20 min_
 ---
-_720 kcal_ ... ~~__[➖](agent:cart-remove?id=garden-deluxe)__~~ - **0** - __[➕](agent:cart-add?id=garden-deluxe)__
+_720 kcal_ ... ~~__[➖](agent:cart-remove?id=garden-deluxe)__~~ | **0** | __[➕](agent:cart-add?id=garden-deluxe)__
 ](agent:product?id=garden-deluxe)
 
 ***

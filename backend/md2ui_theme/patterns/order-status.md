@@ -17,10 +17,10 @@ Progress: 40%
 
 ## Updates
 
-- 👨‍🍳 - __Preparing your order__ : _The kitchen started on 4 items_ ... _8:17 PM_
-- 🧾 - __Order received__ : _Paid with Visa •••• 4242_ ... _8:16 PM_
-- ~~🛵~~ - _On the way_ ... _about 8:19 PM_
-- ~~🏁~~ - _Delivered_ ... _about 8:22 PM_
+- 👨‍🍳 | __Preparing your order__ : _The kitchen started on 4 items_ ... _8:17 PM_
+- 🧾 | __Order received__ : _Paid with Visa •••• 4242_ ... _8:16 PM_
+- ~~🛵~~ | _On the way_ ... _about 8:19 PM_
+- ~~🏁~~ | _Delivered_ ... _about 8:22 PM_
 
 ## Items
 

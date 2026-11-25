@@ -9,7 +9,7 @@ description: A compact card for an order already placed, with its status badge, 
 ```markdown
 ## {#track-1}
 
-*🛵* - ***[`On the way`](feed:stage-BS-1042)*** : _Order BS-1042 • arriving around [7:42 PM](feed:arrives-BS-1042)_ ... **[Track order](agent:order-status?id=BS-1042)**
+*🛵* | ***[`On the way`](feed:stage-BS-1042)*** : _Order BS-1042 • arriving around [7:42 PM](feed:arrives-BS-1042)_ ... **[Track order](agent:order-status?id=BS-1042)**
 Progress: 75%
 ```
 

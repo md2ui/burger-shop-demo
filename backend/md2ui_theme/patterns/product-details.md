@@ -14,7 +14,7 @@ ___
 ::: 1 >
 `👑 Chef's Pick` ... __[🤍](agent:like?id=classic-smash)__
 # Classic Smash
-**⭐** __4.8__ _1,240 reviews_ - **⏱️** _15–20 min_ - **🔥** _690 kcal_
+**⭐** __4.8__ _1,240 reviews_ | **⏱️** _15–20 min_ | **🔥** _690 kcal_
 +++
 ___$9.50___
 +++
@@ -35,16 +35,16 @@ ___
 
 ## Goes well with
 
-- ![Crispy Fries](https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?w=200&md2ui.max_width=64&md2ui.aspect_ratio=1:1&md2ui.corner_radius=16) - [`Crispy Fries`](agent:product?id=crispy-fries) : **$3.90** ... ~~__[➖](agent:cart-remove?id=crispy-fries)__~~ - **0** - __[➕](agent:cart-add?id=crispy-fries)__
-- ![Cookies & Cream Shake](https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=200&md2ui.max_width=64&md2ui.aspect_ratio=1:1&md2ui.corner_radius=16) - [`Cookies & Cream Shake`](agent:product?id=cookie-shake) : **$5.90** ... ~~__[➖](agent:cart-remove?id=cookie-shake)__~~ - **0** - __[➕](agent:cart-add?id=cookie-shake)__
+- ![Crispy Fries](https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?w=200&md2ui.max_width=64&md2ui.aspect_ratio=1:1&md2ui.corner_radius=16) | [`Crispy Fries`](agent:product?id=crispy-fries) : **$3.90** ... ~~__[➖](agent:cart-remove?id=crispy-fries)__~~ | **0** | __[➕](agent:cart-add?id=crispy-fries)__
+- ![Cookies & Cream Shake](https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=200&md2ui.max_width=64&md2ui.aspect_ratio=1:1&md2ui.corner_radius=16) | [`Cookies & Cream Shake`](agent:product?id=cookie-shake) : **$5.90** ... ~~__[➖](agent:cart-remove?id=cookie-shake)__~~ | **0** | __[➕](agent:cart-add?id=cookie-shake)__
 ```
 
 **Why each marker**
 - `___` above and below holds the row: the photo beside the details in wide space and above them on a phone (`::: 1 >`); `:::1.2` gives the details a little more room. `structure.md`
 - The photo is large, `1:1`, rounded, with a `min_width` so it never shrinks to a thumbnail.
 - The first line is the label chip (or nothing) and the like button at the far edge, `🤍` or `❤️` as the product is liked now.
-- `# ` is the product's name. Under it, the small star with the score and review count, the delivery time and the calories, ` - ` between them.
-- The price is the page's one Display number, at the size shown; a product on offer shows the old price struck beside it: `___$11.90___ - ~~$13.90~~`. It stays the shown size's until the press: the page is not sent again for a held choice.
+- `# ` is the product's name. Under it, the small star with the score and review count, the delivery time and the calories, ` | ` between them.
+- The price is the page's one Display number, at the size shown; a product on offer shows the old price struck beside it: `___$11.90___ | ~~$13.90~~`. It stays the shown size's until the press: the page is not sent again for a held choice.
 - The description is the product's own, then the ingredients as tags under a caption.
 - `_Size_` is the choice's label, on its own line above its options. Each option is a link with `md2ui.choice=size`, the size shown the main variant and the others `*…*`; ` | ` between them draws one segmented control. Burgers come Single, Double, Triple; shakes Regular, Large; a side or a combo has no size row. A tap moves the choice on the page and sends nothing.
 - `Quantity: ➖ [1/9] ➕` is a count: whole numbers from 0 to 9 between ➖ and ➕, starting at 1. Its taps send nothing either; the label before the colon is what the press reports.

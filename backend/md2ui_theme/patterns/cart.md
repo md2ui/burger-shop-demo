@@ -9,9 +9,9 @@ description: The current cart: a title with the item count, one row per cart lin
 ```markdown
 # Your cart ... `4 items`
 
-- ![Classic Smash](https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=200&md2ui.max_width=72&md2ui.aspect_ratio=1:1&md2ui.corner_radius=18) - [`Classic Smash`](agent:product?id=classic-smash&size=double) : `Burger` *`Double`* : **$19.00** ... __[➖](agent:cart-remove?id=classic-smash&size=double)__ - **2** - __[➕](agent:cart-add?id=classic-smash&size=double)__
-- ![Crispy Fries](https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?w=200&md2ui.max_width=72&md2ui.aspect_ratio=1:1&md2ui.corner_radius=18) - [`Crispy Fries`](agent:product?id=crispy-fries) : `Side` : **$3.90** ... __[➖](agent:cart-remove?id=crispy-fries)__ - **1** - __[➕](agent:cart-add?id=crispy-fries)__
-- ![Strawberry Shake](https://images.unsplash.com/photo-1579954115545-a95591f28bfc?w=200&md2ui.max_width=72&md2ui.aspect_ratio=1:1&md2ui.corner_radius=18) - [`Strawberry Shake`](agent:product?id=strawberry-shake&size=large) : `Shake` *`Large`* : **$7.00** ... __[➖](agent:cart-remove?id=strawberry-shake&size=large)__ - **1** - __[➕](agent:cart-add?id=strawberry-shake&size=large)__
+- ![Classic Smash](https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=200&md2ui.max_width=72&md2ui.aspect_ratio=1:1&md2ui.corner_radius=18) | [`Classic Smash`](agent:product?id=classic-smash&size=double) : `Burger` *`Double`* : **$19.00** ... __[➖](agent:cart-remove?id=classic-smash&size=double)__ | **2** | __[➕](agent:cart-add?id=classic-smash&size=double)__
+- ![Crispy Fries](https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?w=200&md2ui.max_width=72&md2ui.aspect_ratio=1:1&md2ui.corner_radius=18) | [`Crispy Fries`](agent:product?id=crispy-fries) : `Side` : **$3.90** ... __[➖](agent:cart-remove?id=crispy-fries)__ | **1** | __[➕](agent:cart-add?id=crispy-fries)__
+- ![Strawberry Shake](https://images.unsplash.com/photo-1579954115545-a95591f28bfc?w=200&md2ui.max_width=72&md2ui.aspect_ratio=1:1&md2ui.corner_radius=18) | [`Strawberry Shake`](agent:product?id=strawberry-shake&size=large) : `Shake` *`Large`* : **$7.00** ... __[➖](agent:cart-remove?id=strawberry-shake&size=large)__ | **1** | __[➕](agent:cart-add?id=strawberry-shake&size=large)__
 
 ## {#summary-1}
 

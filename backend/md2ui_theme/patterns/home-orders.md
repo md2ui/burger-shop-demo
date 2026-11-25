@@ -14,18 +14,18 @@ it, which are for products only; or the full history (`order-history`) and one o
 
 ### {#track-1}
 
-*🛵* - ***[`On the way`](feed:stage-BS-1042)*** : _Order BS-1042 • arriving around [8:58 PM](feed:arrives-BS-1042)_ ... **[Track order](agent:order-status?id=BS-1042)**
+*🛵* | ***[`On the way`](feed:stage-BS-1042)*** : _Order BS-1042 • arriving around [8:58 PM](feed:arrives-BS-1042)_ ... **[Track order](agent:order-status?id=BS-1042)**
 Progress: 75%
 
 ***
 
 - [
-  🏁 - __Last order BS-1040__ ... **$30.80**
+  🏁 | __Last order BS-1040__ ... **$30.80**
   _Nov 1 • 4 items • Classic Smash, Bacon BBQ and more_ ... **`Delivered`**
   ](agent:order-status?id=BS-1040)
 
 #### 
-🔁 - __Same again for Friday night?__ : _Classic Smash, Bacon BBQ, Crispy Fries and Strawberry Shake_ ... _[Order again](agent:reorder?id=BS-1040)_
+🔁 | __Same again for Friday night?__ : _Classic Smash, Bacon BBQ, Crispy Fries and Strawberry Shake_ ... _[Order again](agent:reorder?id=BS-1040)_
 
 ***
 ```

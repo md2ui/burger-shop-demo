@@ -9,9 +9,9 @@ description: The order review shown while the secure payment window is open: whe
 ```markdown
 # Checkout
 
-- 📍 - __Deliver to__ : _221 Bun Street, Apt 4B_ ... __[✏️](agent:change-address)__
-- ⏱️ - __Arrives in__ : _about 20 minutes_
-- 💳 - __Payment__ : _Secure payment window_ ... `Test mode`
+- 📍 | __Deliver to__ : _221 Bun Street, Apt 4B_ ... __[✏️](agent:change-address)__
+- ⏱️ | __Arrives in__ : _about 20 minutes_
+- 💳 | __Payment__ : _Secure payment window_ ... `Test mode`
 
 ## {#summary-1}
 

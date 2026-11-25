@@ -16,7 +16,7 @@ Add a burger, a side or a shake and it will wait for you here. Every burger is s
 
 +++
 
-✓ - __Free delivery over $25__ : _No fees, no minimum on the next order_
+✓ | __Free delivery over $25__ : _No fees, no minimum on the next order_
 
 +++
 

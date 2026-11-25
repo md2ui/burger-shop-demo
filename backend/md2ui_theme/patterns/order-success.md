@@ -11,9 +11,11 @@ description: The payment-successful confirmation, centred: the big check badge, 
 
 *✔️*
 
+[
 __Payment successful__
 ___$28.40___
 "💳" Visa •••• 4242
+]
 
 ---
 

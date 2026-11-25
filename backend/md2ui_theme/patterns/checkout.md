@@ -15,9 +15,11 @@ description: The order review shown while the secure payment window is open: whe
 
 ## {#summary-1}
 
+[
 Items (4) ... **$28.40**
 Delivery ... `Free`
 __Total__ ... ___$28.40___
+]
 
 ***
 

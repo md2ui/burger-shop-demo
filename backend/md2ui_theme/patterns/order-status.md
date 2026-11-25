@@ -11,9 +11,11 @@ description: Where an order is now: a big status badge, the current stage and ar
 
 *👨‍🍳*
 
+[
 ___Order BS-1042___
 _Arriving around [8:22 PM](feed:arrives-BS-1042)_ ... ***[`Preparing`](feed:stage-BS-1042)***
 Progress: 40%
+]
 
 ## Updates
 

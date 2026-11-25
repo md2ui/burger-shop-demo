@@ -20,11 +20,13 @@ ___$9.50___
 +++
 Two smashed beef patties with crispy edges, American cheese, white onion, pickles and house sauce on a toasted potato bun.
 
+[
 _Ingredients_
 `Beef` `American cheese` `Onion` `Pickles` `House sauce` `Potato bun`
 +++
 _Size_
 *[Single](agent:size?id=classic-smash&size=single&md2ui.choice=size)* | [Double](agent:size?id=classic-smash&size=double&md2ui.choice=size) | *[Triple](agent:size?id=classic-smash&size=triple&md2ui.choice=size)*
+]
 
 Quantity: ➖ [1/9] ➕
 

@@ -14,8 +14,10 @@ it, which are for products only; or the full history (`order-history`) and one o
 
 ### {#track-1}
 
+[
 *🛵* | ***[`On the way`](feed:stage-BS-1042)*** : _Order BS-1042 • arriving around [8:58 PM](feed:arrives-BS-1042)_ ... **[Track order](agent:order-status?id=BS-1042)**
 Progress: 75%
+]
 
 ***
 

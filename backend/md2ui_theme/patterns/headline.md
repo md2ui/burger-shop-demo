@@ -10,11 +10,13 @@ description: The home page's opening band in the brand colour, with the rating, 
 # {#headline-1}
 
 ___
+[
 **⭐** __4.8__ _from 12,500+ happy customers_
 ___Juicy burgers at your door___
 Smashed to order and delivered in about 20 minutes.
 +++
 [Order now](agent:catalog) *[See offers](agent:offers)*
+]
 ::: 1 >
 ![A smash burger with cheese](https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=900&md2ui.aspect_ratio=4:3&md2ui.min_width=260&md2ui.corner_radius=24)
 :::1

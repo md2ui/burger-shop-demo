@@ -12,9 +12,11 @@ order a rider already has, or one already cancelled: `{{cancel …}}` then says 
 
 *⚠️*
 
+[
 __Cancel order BS-1042?__
 ***[`Preparing`](feed:stage-BS-1042)***
 It can be cancelled until a rider picks it up. $28.40 goes back to Visa •••• 4242.
+]
 
 [Cancel order](agent:confirm-cancel?id=BS-1042) *[Keep my order](agent:order-status?id=BS-1042)*
 ```

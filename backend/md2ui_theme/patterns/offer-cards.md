@@ -8,28 +8,34 @@ description: Three cards in a row, each a different brand colour, with a kicker,
 
 ```markdown
 ### {#offer-1}
+[
 _Irresistibly tasty_
 ___Made fresh, served hot___
 `Up to 40% off`
 **[Order now](agent:offer?id=made-fresh)**
+]
 ::: 1
 ![Burger with sauces](https://images.unsplash.com/photo-1776260486895-a35357e2505b?w=600&md2ui.aspect_ratio=1:1&md2ui.max_width=88&md2ui.min_width=88&md2ui.corner_radius=44)
 :::0
 
 ### {#offer-2}
+[
 _Limited time_
 ___Loaded beef burgers___
 `Up to 30% off`
 **[Order now](agent:offer?id=loaded-beef)**
+]
 ::: 1
 ![Deconstructed burger](https://images.unsplash.com/photo-1530554764233-e79e16c91d08?w=600&md2ui.aspect_ratio=1:1&md2ui.max_width=88&md2ui.min_width=88&md2ui.corner_radius=44)
 :::0
 
 ### {#offer-3}
+[
 _Combo deal_
 ___Burger, fries and a soda___
 `Box deal $16.90`
 **[Get the box](agent:offer?id=box-deal)**
+]
 ::: 1
 ![Burger box combo](https://images.unsplash.com/photo-1763689389824-dd2cea2e5772?w=600&md2ui.aspect_ratio=1:1&md2ui.max_width=88&md2ui.min_width=88&md2ui.corner_radius=44)
 :::0

@@ -11,8 +11,10 @@ description: A place with nothing in it yet: an icon, a title, one sentence on w
 
 *🛒*
 
+[
 ___Your cart is empty___
 Add a burger, a side or a shake and it will wait for you here. Every burger is smashed to order and delivered in about 20 minutes.
+]
 
 +++
 

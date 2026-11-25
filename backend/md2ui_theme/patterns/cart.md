@@ -15,9 +15,11 @@ description: The current cart: a title with the item count, one row per cart lin
 
 ## {#summary-1}
 
+[
 Subtotal ... **$29.90**
 Delivery ... `Free`
 __Total__ ... ___$29.90___
+]
 
 ***
 
@@ -29,5 +31,5 @@ __Total__ ... ___$29.90___
 - Each cart line is one `- ` row in one white card: its photo at `72`, `1:1`, rounded; ` : ` stacks the name (a text link to the product at that size), its kind as a tag with its size beside it as the second kind of tag, `` `Burger` *`Double`* ``, and the line's total (price at that size × quantity) in bold; the stepper at the far edge shows the quantity. `MEANINGS.md`
 - A cart line is a product at one size: a Double and a Triple Classic Smash are two rows. A row always spells its size, in its name link and its stepper, `agent:cart-add?id=classic-smash&size=double`; a side or a combo has no size, so its row has one tag and a bare stepper.
 - The ➕ ➖ steppers are the app's: a tap changes that line and the host updates its stepper, its line total, the rows and the summary by itself, with no turn. That is why they stay buttons, though md2ui would write a held count for a quantity that comes back to you.
-- `{#summary-1}` asks for the cream totals panel. Its lines are glued, each a label and its value at the far edge: subtotal, delivery (`Free` as a chip when it costs nothing, else the fee in bold), and the total as the panel's Display number. Spell the three labels exactly so: the host finds and updates them.
+- `{#summary-1}` asks for the cream totals panel. Its lines are one `[ … ]` group, each a label and its value at the far edge: subtotal, delivery (`Free` as a chip when it costs nothing, else the fee in bold), and the total as the panel's Display number. Spell the three labels exactly so: the host finds and updates them.
 - Checkout is the main action; it opens the secure payment window (`checkout`). Keep shopping is the quieter way back to the menu.

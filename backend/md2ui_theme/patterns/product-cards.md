@@ -54,7 +54,7 @@ _720 kcal_ ... ~~__[➖](agent:cart-remove?id=garden-deluxe)__~~ | **0** | __[�
 |---|---|
 | `__[🤍](agent:like?id=…)__` | the product is not a favourite; tapping it likes it |
 | `__[❤️](agent:unlike?id=…)__` | the product is a favourite; tapping it removes the like |
-| `__[➖](agent:cart-remove?id=…)__ - **N** - __[➕](agent:cart-add?id=…)__` | the stepper: how many are in the cart, with one less and one more |
+| `__[➖](agent:cart-remove?id=…)__ \| **N** \| __[➕](agent:cart-add?id=…)__` | the stepper: how many are in the cart, with one less and one more |
 | `~~__[➖](…)__~~` | the minus when the cart holds none: nothing to remove |
 
 **Why each marker**

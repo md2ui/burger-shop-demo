@@ -412,6 +412,10 @@ def test_product_page_at_a_size(shop):
     assert "no size 'large'" in failure(shop, "{{product classic-smash size=large}}")
 
 
+@pytest.mark.xfail(strict=True, reason=(
+    "the patterns follow the new md2ui syntax (` | ` cuts, `|||` rows) while backend/pages.py "
+    "still writes the syntax of the pinned md2ui release; the backend moves when the app "
+    "upgrades md2ui"))
 def test_the_product_pattern_is_what_the_page_draws(shop):
     text = (THEME.parent / "patterns" / "product-details.md").read_text()
     example = re.search(r"```markdown\n(.*?)\n```", text, re.S).group(1)

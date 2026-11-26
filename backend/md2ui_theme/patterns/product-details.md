@@ -10,8 +10,9 @@ what is in the cart (`cart`).
 
 ```markdown
 ___
+[
 ![Classic Smash](https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1200&md2ui.aspect_ratio=1:1&md2ui.min_width=300&md2ui.corner_radius=28)
-::: 1 >
+||| 0.8 >
 `👑 Chef's Pick` ... __[🤍](agent:like?id=classic-smash)__
 # Classic Smash
 **⭐** __4.8__ _1,240 reviews_ | **⏱️** _15–20 min_ | **🔥** _690 kcal_
@@ -31,7 +32,7 @@ _Size_
 Quantity: ➖ [1/9] ➕
 
 [Add to cart](agent:add?id=classic-smash&size=double&md2ui.commit=1)
-:::1.2
+]
 ___
 ***
 
@@ -42,7 +43,8 @@ ___
 ```
 
 **Why each marker**
-- `___` above and below holds the row: the photo beside the details in wide space and above them on a phone (`::: 1 >`); `:::1.2` gives the details a little more room. `structure.md`
+- `___` above and below holds the row: the photo beside the details in wide space and above them on a phone (`||| 0.8 >`). The weight is the photo's, against the details' 1: the details get a little more room. `structure.md`
+- `[` … `]` inside the row holds the photo with the product's `#` section, so the label chip and the name sit together beside it.
 - The photo is large, `1:1`, rounded, with a `min_width` so it never shrinks to a thumbnail.
 - The first line is the label chip (or nothing) and the like button at the far edge, `🤍` or `❤️` as the product is liked now.
 - `# ` is the product's name. Under it, the small star with the score and review count, the delivery time and the calories, ` | ` between them.

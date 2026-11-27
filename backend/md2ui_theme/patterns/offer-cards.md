@@ -47,7 +47,7 @@ ___Burger, fries and a soda___
 
 **Why each marker**
 - `{#offer-N}` asks for the promo card, numbered 1, 2, 3. The theme deals each one the next colour (forest, mustard, orange), so write three and never pick a colour yourself. `MEANINGS.md`
-- The three cards are written alike with no `___` between them, so they grid as one row and stack on a phone. `repetition.md`
+- The three cards are written alike with no `;;;` between them, so they grid as one row and stack on a phone. `repetition.md`
 - In each card the words come first: a muted kicker, the title in the Display tier, the deal as a chip, then the card's main action `**[…]**`. The card's colour flips the chip and the button so they stay legible.
 - `||| 1` and `|||0` put the round photo beside the words at a fixed 88 px; `corner_radius` at half the width makes it a circle.
 - A deal that is a percentage ends in `% off` (`Up to 40% off`); the theme pins that chip orange.

@@ -32,7 +32,6 @@ Quantity: ➖ [1/9] ➕
 
 [Add to cart](agent:add?id=classic-smash&size=double&md2ui.commit=1)
 ]
-***
 
 ## Goes well with
 
@@ -42,7 +41,7 @@ Quantity: ➖ [1/9] ➕
 
 **Why each marker**
 - `[` … `]` holds the row: the photo beside the details in wide space and above them on a phone (`||| 0.8 >`). The weight is the photo's, against the details' 1: the details get a little more room. `structure.md`
-- `[` … `]` inside the row holds the photo with the product's `#` section, so the label chip and the name sit together beside it.
+- `[` … `]` inside the row holds the ingredients and the size as one group in the details: the `_Ingredients_` caption over their tags, `+++`, then the `_Size_` label over its options.
 - The photo is large, `1:1`, rounded, with a `min_width` so it never shrinks to a thumbnail.
 - The first line is the label chip (or nothing) and the like button at the far edge, `🤍` or `❤️` as the product is liked now.
 - `# ` is the product's name. Under it, the small star with the score and review count, the delivery time and the calories, ` | ` between them.

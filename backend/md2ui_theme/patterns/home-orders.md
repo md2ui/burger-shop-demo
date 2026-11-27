@@ -19,7 +19,7 @@ it, which are for products only; or the full history (`order-history`) and one o
 Progress: 75%
 ]
 
-***
+<<<
 
 - [
   🏁 | __Last order BS-1040__ ... **$30.80**
@@ -29,12 +29,12 @@ Progress: 75%
 #### 
 🔁 | __Same again for Friday night?__ : _Classic Smash, Bacon BBQ, Crispy Fries and Strawberry Shake_ ... _[Order again](agent:reorder?id=BS-1040)_
 
-***
+<<<
 ```
 
 **Why each marker**
 - `## Your orders` titles the section, with `See all` at its edge opening the history (`{{orders}}`).
-- `### {#track-1}` is the running order's status card, only while one runs: its badge, its stage, the arrival time, `Track order`, and the progress bar (`track-card`), moved live. `***` closes it.
+- `### {#track-1}` is the running order's status card, only while one runs: its badge, its stage, the arrival time, `Track order`, and the progress bar (`track-card`), moved live. `<<<` closes it.
 - The last order (the one before a running order, else the latest) is a tappable two-line card that opens it, as in `order-history`.
-- `#### ` makes the white panel of the suggestion: `🔁` and your line in the Lead tier over what they had, `Order again` at the edge (`reorder`). Your line is a short nudge of at most eight words, new each time: "Same again for Friday night?". `***` closes it.
+- `#### ` makes the white panel of the suggestion: `🔁` and your line in the Lead tier over what they had, `Order again` at the edge (`reorder`). Your line is a short nudge of at most eight words, new each time: "Same again for Friday night?". `<<<` closes it.
 - The section is left out when there are no orders.

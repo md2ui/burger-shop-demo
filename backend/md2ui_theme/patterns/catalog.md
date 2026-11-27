@@ -85,7 +85,7 @@ __Garden Deluxe__ ... ___$10.50___
 _720 kcal_ ... ~~__[➖](agent:cart-remove?id=garden-deluxe)__~~ | **0** | __[➕](agent:cart-add?id=garden-deluxe)__
 ](agent:product?id=garden-deluxe)
 
-***
+<<<
 
 ... [Show more](agent:catalog?page=2) ...
 ```

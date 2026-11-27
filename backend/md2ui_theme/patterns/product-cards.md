@@ -45,7 +45,7 @@ __Garden Deluxe__ ... ___$10.50___
 _720 kcal_ ... ~~__[➖](agent:cart-remove?id=garden-deluxe)__~~ | **0** | __[➕](agent:cart-add?id=garden-deluxe)__
 ](agent:product?id=garden-deluxe)
 
-***
+<<<
 
 ... [View more burgers](agent:catalog?category=burgers) ...
 ```
@@ -65,4 +65,4 @@ _720 kcal_ ... ~~__[➖](agent:cart-remove?id=garden-deluxe)__~~ | **0** | __[�
 - `**⭐**` and `**⏱️**` are the small glyphs beside their captions: the rating with its review count, and the delivery time as a range.
 - `---` draws the light rule; under it, the calories as a caption and the stepper at the far edge. The stepper is the same on every card, with ` | ` between its three pieces, and the number is what the cart holds now, `0` included. The host updates every stepper and like by itself when the user taps one, so never send the page again just to change a number. `MEANINGS.md`
 - The stepper is bare, `agent:cart-add?id=classic-smash`: with no `&size=` it is the product's default size, the one whose price the card shows. The ➕ ➖ and 🤍 ❤️ taps are the app's and cost no turn, so they stay buttons, though md2ui would write a held count for a quantity that comes back to you.
-- `***` closes the run; "View more" is the main action under it, centred.
+- `<<<` closes the run; "View more" is the main action under it, centred.

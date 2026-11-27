@@ -40,7 +40,7 @@ ___Burger, fries and a soda___
 ![Burger box combo](https://images.unsplash.com/photo-1763689389824-dd2cea2e5772?w=600&md2ui.aspect_ratio=1:1&md2ui.max_width=88&md2ui.min_width=88&md2ui.corner_radius=44)
 |||0
 
-***
+<<<
 ```
 
 **Write them fresh.** On the home page the three cards are yours, chosen and worded new each time from `get_home_context`: three `{{offer product=<id> …}}` or `{{offer promo=<id> …}}` lines in a row draw this shape, numbered and coloured in the order written, with the product's or promotion's photo. Make them three different reasons to tap, all about products: one of their usual products, something new for them, a live promotion. Their actions are product ones (product, cart-add, offer, offers, catalog, picks): orders go in `home-orders`. Kicker two or three words, title at most five, chip one true fact, cta one or two words.
@@ -51,4 +51,4 @@ ___Burger, fries and a soda___
 - In each card the words come first: a muted kicker, the title in the Display tier, the deal as a chip, then the card's main action `**[…]**`. The card's colour flips the chip and the button so they stay legible.
 - `||| 1` and `|||0` put the round photo beside the words at a fixed 88 px; `corner_radius` at half the width makes it a circle.
 - A deal that is a percentage ends in `% off` (`Up to 40% off`); the theme pins that chip orange.
-- `***` closes the last card, so what follows is not inside it.
+- `<<<` closes the last card, so what follows is not inside it.

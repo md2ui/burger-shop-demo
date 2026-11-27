@@ -21,7 +21,7 @@ Delivery ... `Free`
 __Total__ ... ___$29.90___
 ]
 
-***
+<<<
 
 [Checkout](agent:checkout) *[Keep shopping](agent:catalog)*
 ```

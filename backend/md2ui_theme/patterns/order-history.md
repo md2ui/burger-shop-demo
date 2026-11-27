@@ -51,8 +51,6 @@ __Double Cheese & Pickle__ ... ___$12.50___
 ---
 _940 kcal_ ... ~~__[➖](agent:cart-remove?id=double-pickle)__~~ | **0** | __[➕](agent:cart-add?id=double-pickle)__
 ](agent:product?id=double-pickle)
-
-***
 ```
 
 | Write | Means |

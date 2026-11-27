@@ -21,7 +21,7 @@ Delivery ... `Free`
 __Total__ ... ___$28.40___
 ]
 
-***
+<<<
 
 [Pay $28.40](agent:checkout) *[Back to cart](agent:cart)*
 ```

@@ -21,7 +21,7 @@ THEME="../backend/md2ui_theme"
 mkdir -p "$DEST/theme/assets/fonts" "$DEST/theme/assets/icons"
 cp "$THEME/THEME.md" "$DEST/theme/THEME.md"
 cp "$THEME"/assets/fonts/*.ttf "$THEME"/assets/fonts/*-OFL.txt "$DEST/theme/assets/fonts/"
-cp "$THEME/assets/icons/material-design-icons-md2ui.ttf" "$DEST/theme/assets/icons/"
+cp "$THEME/assets/icons/material-design-icons-md2ui.ttf" "$THEME/assets/icons/LICENSE" "$DEST/theme/assets/icons/"
 
 # Rewrite the generated block between the markers in pubspec.yaml.
 dirs="$(mktemp)"

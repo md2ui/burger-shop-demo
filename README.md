@@ -195,9 +195,9 @@ or a drifted slug is refused.
 ## Run
 
 Requires Python 3.13+, Node 24 with pnpm 10, and uv (for the venv below, and to redraw the logo
-and icons). md2ui comes from PyPI and npm, pinned to its first experimental release:
-`md2ui==0.1.0a1` in `backend/requirements.txt`, and `@md2ui/dom` and `@md2ui/wire`
-`0.1.0-alpha.1` in `web/package.json`.
+and icons). md2ui comes from PyPI and npm, pinned to one experimental release:
+`md2ui==0.1.0a2` in `backend/requirements.txt`, and `@md2ui/dom` and `@md2ui/wire`
+`0.1.0-alpha.2` in `web/package.json`.
 
 **md2ui in the backend.** The backend imports md2ui (its `Conversation`, includes and
 handlers), installed by `requirements.txt`. md2ui needs Python 3.13+ and installs its

@@ -131,9 +131,11 @@ order a rider already has, or one already cancelled: `{{cancel …}}` then says 
 
 *⚠️*
 
+[
 __Cancel order BS-1042?__
 ***[`Preparing`](feed:stage-BS-1042)***
 It can be cancelled until a rider picks it up. $28.40 goes back to Visa •••• 4242.
+]
 
 [Cancel order](agent:confirm-cancel?id=BS-1042) *[Keep my order](agent:order-status?id=BS-1042)*
 ```
@@ -157,17 +159,19 @@ description: The current cart: a title with the item count, one row per cart lin
 ```markdown
 # Your cart ... `4 items`
 
-- ![Classic Smash](https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=200&md2ui.max_width=72&md2ui.aspect_ratio=1:1&md2ui.corner_radius=18) - [`Classic Smash`](agent:product?id=classic-smash&size=double) : `Burger` *`Double`* : **$19.00** ... __[➖](agent:cart-remove?id=classic-smash&size=double)__ - **2** - __[➕](agent:cart-add?id=classic-smash&size=double)__
-- ![Crispy Fries](https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?w=200&md2ui.max_width=72&md2ui.aspect_ratio=1:1&md2ui.corner_radius=18) - [`Crispy Fries`](agent:product?id=crispy-fries) : `Side` : **$3.90** ... __[➖](agent:cart-remove?id=crispy-fries)__ - **1** - __[➕](agent:cart-add?id=crispy-fries)__
-- ![Strawberry Shake](https://images.unsplash.com/photo-1579954115545-a95591f28bfc?w=200&md2ui.max_width=72&md2ui.aspect_ratio=1:1&md2ui.corner_radius=18) - [`Strawberry Shake`](agent:product?id=strawberry-shake&size=large) : `Shake` *`Large`* : **$7.00** ... __[➖](agent:cart-remove?id=strawberry-shake&size=large)__ - **1** - __[➕](agent:cart-add?id=strawberry-shake&size=large)__
+- ![Classic Smash](https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=200&md2ui.max_width=72&md2ui.aspect_ratio=1:1&md2ui.corner_radius=18) | [`Classic Smash`](agent:product?id=classic-smash&size=double) : `Burger` *`Double`* : **$19.00** ... __[➖](agent:cart-remove?id=classic-smash&size=double)__ | **2** | __[➕](agent:cart-add?id=classic-smash&size=double)__
+- ![Crispy Fries](https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?w=200&md2ui.max_width=72&md2ui.aspect_ratio=1:1&md2ui.corner_radius=18) | [`Crispy Fries`](agent:product?id=crispy-fries) : `Side` : **$3.90** ... __[➖](agent:cart-remove?id=crispy-fries)__ | **1** | __[➕](agent:cart-add?id=crispy-fries)__
+- ![Strawberry Shake](https://images.unsplash.com/photo-1579954115545-a95591f28bfc?w=200&md2ui.max_width=72&md2ui.aspect_ratio=1:1&md2ui.corner_radius=18) | [`Strawberry Shake`](agent:product?id=strawberry-shake&size=large) : `Shake` *`Large`* : **$7.00** ... __[➖](agent:cart-remove?id=strawberry-shake&size=large)__ | **1** | __[➕](agent:cart-add?id=strawberry-shake&size=large)__
 
 ## {#summary-1}
 
+[
 Subtotal ... **$29.90**
 Delivery ... `Free`
 __Total__ ... ___$29.90___
+]
 
-***
+<<<
 
 [Checkout](agent:checkout) *[Keep shopping](agent:catalog)*
 ```
@@ -177,7 +181,7 @@ __Total__ ... ___$29.90___
 - Each cart line is one `- ` row in one white card: its photo at `72`, `1:1`, rounded; ` : ` stacks the name (a text link to the product at that size), its kind as a tag with its size beside it as the second kind of tag, `` `Burger` *`Double`* ``, and the line's total (price at that size × quantity) in bold; the stepper at the far edge shows the quantity. `MEANINGS.md`
 - A cart line is a product at one size: a Double and a Triple Classic Smash are two rows. A row always spells its size, in its name link and its stepper, `agent:cart-add?id=classic-smash&size=double`; a side or a combo has no size, so its row has one tag and a bare stepper.
 - The ➕ ➖ steppers are the app's: a tap changes that line and the host updates its stepper, its line total, the rows and the summary by itself, with no turn. That is why they stay buttons, though md2ui would write a held count for a quantity that comes back to you.
-- `{#summary-1}` asks for the cream totals panel. Its lines are glued, each a label and its value at the far edge: subtotal, delivery (`Free` as a chip when it costs nothing, else the fee in bold), and the total as the panel's Display number. Spell the three labels exactly so: the host finds and updates them.
+- `{#summary-1}` asks for the cream totals panel. Its lines are one `[ … ]` group, each a label and its value at the far edge: subtotal, delivery (`Free` as a chip when it costs nothing, else the fee in bold), and the total as the panel's Display number. Spell the three labels exactly so: the host finds and updates them.
 - Checkout is the main action; it opens the secure payment window (`checkout`). Keep shopping is the quieter way back to the menu.
 
 ## theme/catalog
@@ -204,9 +208,9 @@ _Showing 6 of 17 items_
 +++++
 ](https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800&md2ui.aspect_ratio=5:4)
 __Classic Smash__ ... ___$9.50___
-**⭐** 4.8 _(1,240)_ - **⏱️** _15–20 min_
+**⭐** 4.8 _(1,240)_ | **⏱️** _15–20 min_
 ---
-_690 kcal_ ... ~~__[➖](agent:cart-remove?id=classic-smash)__~~ - **0** - __[➕](agent:cart-add?id=classic-smash)__
+_690 kcal_ ... ~~__[➖](agent:cart-remove?id=classic-smash)__~~ | **0** | __[➕](agent:cart-add?id=classic-smash)__
 ](agent:product?id=classic-smash)
 
 ### 
@@ -216,9 +220,9 @@ _690 kcal_ ... ~~__[➖](agent:cart-remove?id=classic-smash)__~~ - **0** - __[�
 +++++
 ](https://images.unsplash.com/photo-1572802419224-296b0aeee0d9?w=800&md2ui.aspect_ratio=5:4)
 __Triple Stack__ ... ___$14.90___
-**⭐** 4.9 _(312)_ - **⏱️** _20–25 min_
+**⭐** 4.9 _(312)_ | **⏱️** _20–25 min_
 ---
-_1,180 kcal_ ... ~~__[➖](agent:cart-remove?id=triple-stack)__~~ - **0** - __[➕](agent:cart-add?id=triple-stack)__
+_1,180 kcal_ ... ~~__[➖](agent:cart-remove?id=triple-stack)__~~ | **0** | __[➕](agent:cart-add?id=triple-stack)__
 ](agent:product?id=triple-stack)
 
 ### 
@@ -228,9 +232,9 @@ _1,180 kcal_ ... ~~__[➖](agent:cart-remove?id=triple-stack)__~~ - **0** - __[�
 +++++
 ](https://images.unsplash.com/photo-1607013251379-e6eecfffe234?w=800&md2ui.aspect_ratio=5:4)
 __Double Cheese & Pickle__ ... ___$12.50___
-**⭐** 4.7 _(86)_ - **⏱️** _15–20 min_
+**⭐** 4.7 _(86)_ | **⏱️** _15–20 min_
 ---
-_940 kcal_ ... __[➖](agent:cart-remove?id=double-pickle)__ - **2** - __[➕](agent:cart-add?id=double-pickle)__
+_940 kcal_ ... __[➖](agent:cart-remove?id=double-pickle)__ | **2** | __[➕](agent:cart-add?id=double-pickle)__
 ](agent:product?id=double-pickle)
 
 ### 
@@ -239,10 +243,10 @@ _940 kcal_ ... __[➖](agent:cart-remove?id=double-pickle)__ - **2** - __[➕](a
 `🔥 Offer` ... __[🤍](agent:like?id=bacon-bbq)__
 +++++
 ](https://images.unsplash.com/photo-1586190848861-99aa4a171e90?w=800&md2ui.aspect_ratio=5:4)
-__Bacon BBQ__ ... ~~$13.90~~ - ___$11.90___
-**⭐** 4.6 _(958)_ - **⏱️** _20–25 min_
+__Bacon BBQ__ ... ~~$13.90~~ | ___$11.90___
+**⭐** 4.6 _(958)_ | **⏱️** _20–25 min_
 ---
-_880 kcal_ ... ~~__[➖](agent:cart-remove?id=bacon-bbq)__~~ - **0** - __[➕](agent:cart-add?id=bacon-bbq)__
+_880 kcal_ ... ~~__[➖](agent:cart-remove?id=bacon-bbq)__~~ | **0** | __[➕](agent:cart-add?id=bacon-bbq)__
 ](agent:product?id=bacon-bbq)
 
 ### 
@@ -252,9 +256,9 @@ _880 kcal_ ... ~~__[➖](agent:cart-remove?id=bacon-bbq)__~~ - **0** - __[➕](a
 +++++
 ](https://images.unsplash.com/photo-1610440042657-612c34d95e9f?w=800&md2ui.aspect_ratio=5:4)
 __Golden Sesame Double__ ... ___$12.90___
-**⭐** 4.8 _(604)_ - **⏱️** _15–20 min_
+**⭐** 4.8 _(604)_ | **⏱️** _15–20 min_
 ---
-_980 kcal_ ... ~~__[➖](agent:cart-remove?id=golden-sesame)__~~ - **0** - __[➕](agent:cart-add?id=golden-sesame)__
+_980 kcal_ ... ~~__[➖](agent:cart-remove?id=golden-sesame)__~~ | **0** | __[➕](agent:cart-add?id=golden-sesame)__
 ](agent:product?id=golden-sesame)
 
 ### 
@@ -264,12 +268,12 @@ _980 kcal_ ... ~~__[➖](agent:cart-remove?id=golden-sesame)__~~ - **0** - __[�
 +++++
 ](https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=800&md2ui.aspect_ratio=5:4)
 __Garden Deluxe__ ... ___$10.50___
-**⭐** 4.5 _(421)_ - **⏱️** _15–20 min_
+**⭐** 4.5 _(421)_ | **⏱️** _15–20 min_
 ---
-_720 kcal_ ... ~~__[➖](agent:cart-remove?id=garden-deluxe)__~~ - **0** - __[➕](agent:cart-add?id=garden-deluxe)__
+_720 kcal_ ... ~~__[➖](agent:cart-remove?id=garden-deluxe)__~~ | **0** | __[➕](agent:cart-add?id=garden-deluxe)__
 ](agent:product?id=garden-deluxe)
 
-***
+<<<
 
 ... [Show more](agent:catalog?page=2) ...
 ```
@@ -295,17 +299,19 @@ description: The order review shown while the secure payment window is open: whe
 ```markdown
 # Checkout
 
-- 📍 - __Deliver to__ : _221 Bun Street, Apt 4B_ ... __[✏️](agent:change-address)__
-- ⏱️ - __Arrives in__ : _about 20 minutes_
-- 💳 - __Payment__ : _Secure payment window_ ... `Test mode`
+- 📍 | __Deliver to__ : _221 Bun Street, Apt 4B_ ... __[✏️](agent:change-address)__
+- ⏱️ | __Arrives in__ : _about 20 minutes_
+- 💳 | __Payment__ : _Secure payment window_ ... `Test mode`
 
 ## {#summary-1}
 
+[
 Items (4) ... **$28.40**
 Delivery ... `Free`
 __Total__ ... ___$28.40___
+]
 
-***
+<<<
 
 [Pay $28.40](agent:checkout) *[Back to cart](agent:cart)*
 ```
@@ -329,14 +335,14 @@ description: Products on offer as rows, each with a photo, its name, the Offer c
 ```markdown
 ## Today's offers
 
-- ![Bacon BBQ](https://images.unsplash.com/photo-1586190848861-99aa4a171e90?w=200&md2ui.max_width=64&md2ui.aspect_ratio=1:1&md2ui.corner_radius=16) - [`Bacon BBQ`](agent:product?id=bacon-bbq) : `🔥 Offer` : **$11.90** ~~$13.90~~ ... ~~__[➖](agent:cart-remove?id=bacon-bbq)__~~ - **0** - __[➕](agent:cart-add?id=bacon-bbq)__
-- ![Sunset Crunch](https://images.unsplash.com/photo-1603064752734-4c48eff53d05?w=200&md2ui.max_width=64&md2ui.aspect_ratio=1:1&md2ui.corner_radius=16) - [`Sunset Crunch`](agent:product?id=sunset-crunch) : `🔥 Offer` : **$9.90** ~~$11.90~~ ... __[➖](agent:cart-remove?id=sunset-crunch)__ - **1** - __[➕](agent:cart-add?id=sunset-crunch)__
-- ![Burger Box Combo](https://images.unsplash.com/photo-1763689389824-dd2cea2e5772?w=200&md2ui.max_width=64&md2ui.aspect_ratio=1:1&md2ui.corner_radius=16) - [`Burger Box Combo`](agent:product?id=burger-box) : `🔥 Offer` : **$16.90** ~~$19.90~~ ... ~~__[➖](agent:cart-remove?id=burger-box)__~~ - **0** - __[➕](agent:cart-add?id=burger-box)__
+- ![Bacon BBQ](https://images.unsplash.com/photo-1586190848861-99aa4a171e90?w=200&md2ui.max_width=64&md2ui.aspect_ratio=1:1&md2ui.corner_radius=16) | [`Bacon BBQ`](agent:product?id=bacon-bbq) : `🔥 Offer` : **$11.90** ~~$13.90~~ ... ~~__[➖](agent:cart-remove?id=bacon-bbq)__~~ | **0** | __[➕](agent:cart-add?id=bacon-bbq)__
+- ![Sunset Crunch](https://images.unsplash.com/photo-1603064752734-4c48eff53d05?w=200&md2ui.max_width=64&md2ui.aspect_ratio=1:1&md2ui.corner_radius=16) | [`Sunset Crunch`](agent:product?id=sunset-crunch) : `🔥 Offer` : **$9.90** ~~$11.90~~ ... __[➖](agent:cart-remove?id=sunset-crunch)__ | **1** | __[➕](agent:cart-add?id=sunset-crunch)__
+- ![Burger Box Combo](https://images.unsplash.com/photo-1763689389824-dd2cea2e5772?w=200&md2ui.max_width=64&md2ui.aspect_ratio=1:1&md2ui.corner_radius=16) | [`Burger Box Combo`](agent:product?id=burger-box) : `🔥 Offer` : **$16.90** ~~$19.90~~ ... ~~__[➖](agent:cart-remove?id=burger-box)__~~ | **0** | __[➕](agent:cart-add?id=burger-box)__
 ```
 
 **Why each marker**
 - Each product is one `- ` line; the theme draws the list as one white card with a rule between rows.
-- The small photo leads at `64`, `1:1`, rounded, with the same params on every row, then ` - `. `images.md`
+- The small photo leads at `64`, `1:1`, rounded, with the same params on every row, then ` | `. `images.md`
 - ` : ` stacks the name (a text link to the product), its label chip, then the price: the new one bold and the old one struck after it.
 - ` ... ` sends the stepper to the far edge; it is the same stepper as on the cards (`product-cards`), with the cart's quantity now.
 - The stepper is bare, `agent:cart-add?id=bacon-bbq`: with no `&size=` it is the product's default size, the one whose price the row shows. Only the cart and the product page name a size.
@@ -357,12 +363,14 @@ description: A place with nothing in it yet: an icon, a title, one sentence on w
 
 *🛒*
 
+[
 ___Your cart is empty___
 Add a burger, a side or a shake and it will wait for you here. Every burger is smashed to order and delivered in about 20 minutes.
+]
 
 +++
 
-✓ - __Free delivery over $25__ : _No fees, no minimum on the next order_
+✓ | __Free delivery over $25__ : _No fees, no minimum on the next order_
 
 +++
 
@@ -396,29 +404,30 @@ description: The home page's opening band in the brand colour, with the rating, 
 ```markdown
 # {#headline-1}
 
-___
+;;;
+[
 **⭐** __4.8__ _from 12,500+ happy customers_
 ___Juicy burgers at your door___
 Smashed to order and delivered in about 20 minutes.
 +++
 [Order now](agent:catalog) *[See offers](agent:offers)*
-::: 1 >
+]
+||| 1 >
 ![A smash burger with cheese](https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=900&md2ui.aspect_ratio=4:3&md2ui.min_width=260&md2ui.corner_radius=24)
-:::1
-___
-***
+|||1
+<<<
 ```
 
 **Write it fresh.** On the home page the band's words are yours, new each time, from `get_home_context`: `{{headline greeting="…" line="…" kicker="…" image=<product id> cta="…" action=<agent link>}}` draws this shape with them. The example's words are the shop's fallback, not a template.
 
 **Why each marker**
 - `{#headline-1}` asks this theme for the forest band; one per page, first. `MEANINGS.md`
-- `___` above and below opens and closes the row: the words beside the photo in wide space, above it in narrow (`::: 1 >`). `structure.md`
+- `;;;` above the row starts it after the band's `#` line, and `[` … `]` holds the words as one cell: beside the photo in wide space, above it in narrow (`||| 1 >`). `structure.md`
 - The first line is a small kicker: a few words of yours, or, left out, the shop's rating (`**⭐**` with the score and a caption saying from how many).
 - `___…___` is the greeting in the Display tier: warm and of the moment, never a name, at most eight words. The plain line under it is one sentence about food that is true and specific: their usual, what is new or on offer.
 - `+++` gives the buttons a little air. The main action is a product one the greeting leads to (add the usual burger, open a new product, open the menu or an offer); the quieter one is an alternative. Orders never go in the band: their status and reorder live in `home-orders`. On the band the main button turns mustard and the quieter one white; that is the theme's, never yours.
 - The photo is the product the band is about (`image=<product id>`), else the shop's hero burger, with `md2ui.corner_radius=24`, `4:3`, and a `min_width` so it never gets squeezed. `images.md`
-- `***` closes the band so the next section starts outside it.
+- `<<<` closes the band so the next section starts outside it.
 
 ## theme/home-orders
 
@@ -438,27 +447,29 @@ it, which are for products only; or the full history (`order-history`) and one o
 
 ### {#track-1}
 
-*🛵* - ***[`On the way`](feed:stage-BS-1042)*** : _Order BS-1042 • arriving around [8:58 PM](feed:arrives-BS-1042)_ ... **[Track order](agent:order-status?id=BS-1042)**
+[
+*🛵* | ***[`On the way`](feed:stage-BS-1042)*** : _Order BS-1042 • arriving around [8:58 PM](feed:arrives-BS-1042)_ ... **[Track order](agent:order-status?id=BS-1042)**
 Progress: 75%
+]
 
-***
+<<<
 
 - [
-  🏁 - __Last order BS-1040__ ... **$30.80**
+  🏁 | __Last order BS-1040__ ... **$30.80**
   _Nov 1 • 4 items • Classic Smash, Bacon BBQ and more_ ... **`Delivered`**
   ](agent:order-status?id=BS-1040)
 
 #### 
-🔁 - __Same again for Friday night?__ : _Classic Smash, Bacon BBQ, Crispy Fries and Strawberry Shake_ ... _[Order again](agent:reorder?id=BS-1040)_
+🔁 | __Same again for Friday night?__ : _Classic Smash, Bacon BBQ, Crispy Fries and Strawberry Shake_ ... _[Order again](agent:reorder?id=BS-1040)_
 
-***
+<<<
 ```
 
 **Why each marker**
 - `## Your orders` titles the section, with `See all` at its edge opening the history (`{{orders}}`).
-- `### {#track-1}` is the running order's status card, only while one runs: its badge, its stage, the arrival time, `Track order`, and the progress bar (`track-card`), moved live. `***` closes it.
+- `### {#track-1}` is the running order's status card, only while one runs: its badge, its stage, the arrival time, `Track order`, and the progress bar (`track-card`), moved live. `<<<` closes it.
 - The last order (the one before a running order, else the latest) is a tappable two-line card that opens it, as in `order-history`.
-- `#### ` makes the white panel of the suggestion: `🔁` and your line in the Lead tier over what they had, `Order again` at the edge (`reorder`). Your line is a short nudge of at most eight words, new each time: "Same again for Friday night?". `***` closes it.
+- `#### ` makes the white panel of the suggestion: `🔁` and your line in the Lead tier over what they had, `Order again` at the edge (`reorder`). Your line is a short nudge of at most eight words, new each time: "Same again for Friday night?". `<<<` closes it.
 - The section is left out when there are no orders.
 
 ## theme/home
@@ -520,44 +531,50 @@ description: Three cards in a row, each a different brand colour, with a kicker,
 
 ```markdown
 ### {#offer-1}
+[
 _Irresistibly tasty_
 ___Made fresh, served hot___
 `Up to 40% off`
 **[Order now](agent:offer?id=made-fresh)**
-::: 1
+]
+||| 1
 ![Burger with sauces](https://images.unsplash.com/photo-1776260486895-a35357e2505b?w=600&md2ui.aspect_ratio=1:1&md2ui.max_width=88&md2ui.min_width=88&md2ui.corner_radius=44)
-:::0
+|||0
 
 ### {#offer-2}
+[
 _Limited time_
 ___Loaded beef burgers___
 `Up to 30% off`
 **[Order now](agent:offer?id=loaded-beef)**
-::: 1
+]
+||| 1
 ![Deconstructed burger](https://images.unsplash.com/photo-1530554764233-e79e16c91d08?w=600&md2ui.aspect_ratio=1:1&md2ui.max_width=88&md2ui.min_width=88&md2ui.corner_radius=44)
-:::0
+|||0
 
 ### {#offer-3}
+[
 _Combo deal_
 ___Burger, fries and a soda___
 `Box deal $16.90`
 **[Get the box](agent:offer?id=box-deal)**
-::: 1
+]
+||| 1
 ![Burger box combo](https://images.unsplash.com/photo-1763689389824-dd2cea2e5772?w=600&md2ui.aspect_ratio=1:1&md2ui.max_width=88&md2ui.min_width=88&md2ui.corner_radius=44)
-:::0
+|||0
 
-***
+<<<
 ```
 
 **Write them fresh.** On the home page the three cards are yours, chosen and worded new each time from `get_home_context`: three `{{offer product=<id> …}}` or `{{offer promo=<id> …}}` lines in a row draw this shape, numbered and coloured in the order written, with the product's or promotion's photo. Make them three different reasons to tap, all about products: one of their usual products, something new for them, a live promotion. Their actions are product ones (product, cart-add, offer, offers, catalog, picks): orders go in `home-orders`. Kicker two or three words, title at most five, chip one true fact, cta one or two words.
 
 **Why each marker**
 - `{#offer-N}` asks for the promo card, numbered 1, 2, 3. The theme deals each one the next colour (forest, mustard, orange), so write three and never pick a colour yourself. `MEANINGS.md`
-- The three cards are written alike with no `___` between them, so they grid as one row and stack on a phone. `repetition.md`
+- The three cards are written alike with no `;;;` between them, so they grid as one row and stack on a phone. `repetition.md`
 - In each card the words come first: a muted kicker, the title in the Display tier, the deal as a chip, then the card's main action `**[…]**`. The card's colour flips the chip and the button so they stay legible.
-- `::: 1` and `:::0` put the round photo beside the words at a fixed 88 px; `corner_radius` at half the width makes it a circle.
+- `||| 1` and `|||0` put the round photo beside the words at a fixed 88 px; `corner_radius` at half the width makes it a circle.
 - A deal that is a percentage ends in `% off` (`Up to 40% off`); the theme pins that chip orange.
-- `***` closes the last card, so what follows is not inside it.
+- `<<<` closes the last card, so what follows is not inside it.
 
 ## theme/order-history
 
@@ -578,26 +595,26 @@ full (`order-status`), or no orders at all (`empty-state`). The include `{{order
 _5 delivered, about $26.72 an order_
 
 - [
-  👨‍🍳 - __Order BS-1042__ ... **$28.40**
+  👨‍🍳 | __Order BS-1042__ ... **$28.40**
   _Today • 4 items • Classic Smash, Crispy Fries and more_ ... ***`Preparing`***
   ](agent:order-status?id=BS-1042)
 - [
-  🏁 - __Order BS-1040__ ... **$30.80**
+  🏁 | __Order BS-1040__ ... **$30.80**
   _Nov 1 • 4 items • Classic Smash, Bacon BBQ and more_ ... **`Delivered`**
   ](agent:order-status?id=BS-1040)
 - [
-  ❌ - __Order BS-1039__ ... **$32.80**
+  ❌ | __Order BS-1039__ ... **$32.80**
   _Oct 27 • 4 items • Smokehouse, Classic Smash and more_ ... __`Cancelled`__
   ](agent:order-status?id=BS-1039)
 - [
-  🏁 - __Order BS-1037__ ... **$19.79**
+  🏁 | __Order BS-1037__ ... **$19.79**
   _Oct 22 • 2 items • Golden Sesame Double, Crispy Fries_ ... **`Delivered`**
   ](agent:order-status?id=BS-1037)
 
 ## Your usual
 
-- ![Crispy Fries](https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?w=200&md2ui.max_width=64&md2ui.aspect_ratio=1:1&md2ui.corner_radius=16) - [`Crispy Fries`](agent:product?id=crispy-fries) : **$3.90** ... ~~__[➖](agent:cart-remove?id=crispy-fries)__~~ - **0** - __[➕](agent:cart-add?id=crispy-fries)__
-- ![Classic Smash](https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=200&md2ui.max_width=64&md2ui.aspect_ratio=1:1&md2ui.corner_radius=16) - [`Classic Smash`](agent:product?id=classic-smash) : `👑 Chef's Pick` : **$9.50** ... ~~__[➖](agent:cart-remove?id=classic-smash)__~~ - **0** - __[➕](agent:cart-add?id=classic-smash)__
+- ![Crispy Fries](https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?w=200&md2ui.max_width=64&md2ui.aspect_ratio=1:1&md2ui.corner_radius=16) | [`Crispy Fries`](agent:product?id=crispy-fries) : **$3.90** ... ~~__[➖](agent:cart-remove?id=crispy-fries)__~~ | **0** | __[➕](agent:cart-add?id=crispy-fries)__
+- ![Classic Smash](https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=200&md2ui.max_width=64&md2ui.aspect_ratio=1:1&md2ui.corner_radius=16) | [`Classic Smash`](agent:product?id=classic-smash) : `👑 Chef's Pick` : **$9.50** ... ~~__[➖](agent:cart-remove?id=classic-smash)__~~ | **0** | __[➕](agent:cart-add?id=classic-smash)__
 
 ## Something new to try
 
@@ -610,12 +627,10 @@ _New on the menu, if you like the Classic Smash_
 +++++
 ](https://images.unsplash.com/photo-1607013251379-e6eecfffe234?w=800&md2ui.aspect_ratio=5:4)
 __Double Cheese & Pickle__ ... ___$12.50___
-**⭐** 4.7 _(86)_ - **⏱️** _15–20 min_
+**⭐** 4.7 _(86)_ | **⏱️** _15–20 min_
 ---
-_940 kcal_ ... ~~__[➖](agent:cart-remove?id=double-pickle)__~~ - **0** - __[➕](agent:cart-add?id=double-pickle)__
+_940 kcal_ ... ~~__[➖](agent:cart-remove?id=double-pickle)__~~ | **0** | __[➕](agent:cart-add?id=double-pickle)__
 ](agent:product?id=double-pickle)
-
-***
 ```
 
 | Write | Means |
@@ -646,16 +661,18 @@ description: Where an order is now: a big status badge, the current stage and ar
 
 *👨‍🍳*
 
+[
 ___Order BS-1042___
 _Arriving around [8:22 PM](feed:arrives-BS-1042)_ ... ***[`Preparing`](feed:stage-BS-1042)***
 Progress: 40%
+]
 
 ## Updates
 
-- 👨‍🍳 - __Preparing your order__ : _The kitchen started on 4 items_ ... _8:17 PM_
-- 🧾 - __Order received__ : _Paid with Visa •••• 4242_ ... _8:16 PM_
-- ~~🛵~~ - _On the way_ ... _about 8:19 PM_
-- ~~🏁~~ - _Delivered_ ... _about 8:22 PM_
+- 👨‍🍳 | __Preparing your order__ : _The kitchen started on 4 items_ ... _8:17 PM_
+- 🧾 | __Order received__ : _Paid with Visa •••• 4242_ ... _8:16 PM_
+- ~~🛵~~ | _On the way_ ... _about 8:19 PM_
+- ~~🏁~~ | _Delivered_ ... _about 8:22 PM_
 
 ## Items
 
@@ -702,9 +719,11 @@ description: The payment-successful confirmation, centred: the big check badge, 
 
 *✔️*
 
+[
 __Payment successful__
 ___$28.40___
 "💳" Visa •••• 4242
+]
 
 ---
 
@@ -742,9 +761,9 @@ description: A run of tappable product cards, each opening its product, with its
 +++++
 ](https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800&md2ui.aspect_ratio=5:4)
 __Classic Smash__ ... ___$9.50___
-**⭐** 4.8 _(1,240)_ - **⏱️** _15–20 min_
+**⭐** 4.8 _(1,240)_ | **⏱️** _15–20 min_
 ---
-_690 kcal_ ... ~~__[➖](agent:cart-remove?id=classic-smash)__~~ - **0** - __[➕](agent:cart-add?id=classic-smash)__
+_690 kcal_ ... ~~__[➖](agent:cart-remove?id=classic-smash)__~~ | **0** | __[➕](agent:cart-add?id=classic-smash)__
 ](agent:product?id=classic-smash)
 
 ### 
@@ -754,9 +773,9 @@ _690 kcal_ ... ~~__[➖](agent:cart-remove?id=classic-smash)__~~ - **0** - __[�
 +++++
 ](https://images.unsplash.com/photo-1607013251379-e6eecfffe234?w=800&md2ui.aspect_ratio=5:4)
 __Double Cheese & Pickle__ ... ___$12.50___
-**⭐** 4.7 _(86)_ - **⏱️** _15–20 min_
+**⭐** 4.7 _(86)_ | **⏱️** _15–20 min_
 ---
-_940 kcal_ ... __[➖](agent:cart-remove?id=double-pickle)__ - **2** - __[➕](agent:cart-add?id=double-pickle)__
+_940 kcal_ ... __[➖](agent:cart-remove?id=double-pickle)__ | **2** | __[➕](agent:cart-add?id=double-pickle)__
 ](agent:product?id=double-pickle)
 
 ### 
@@ -766,12 +785,12 @@ _940 kcal_ ... __[➖](agent:cart-remove?id=double-pickle)__ - **2** - __[➕](a
 +++++
 ](https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=800&md2ui.aspect_ratio=5:4)
 __Garden Deluxe__ ... ___$10.50___
-**⭐** 4.5 _(421)_ - **⏱️** _15–20 min_
+**⭐** 4.5 _(421)_ | **⏱️** _15–20 min_
 ---
-_720 kcal_ ... ~~__[➖](agent:cart-remove?id=garden-deluxe)__~~ - **0** - __[➕](agent:cart-add?id=garden-deluxe)__
+_720 kcal_ ... ~~__[➖](agent:cart-remove?id=garden-deluxe)__~~ | **0** | __[➕](agent:cart-add?id=garden-deluxe)__
 ](agent:product?id=garden-deluxe)
 
-***
+<<<
 
 ... [View more burgers](agent:catalog?category=burgers) ...
 ```
@@ -780,18 +799,18 @@ _720 kcal_ ... ~~__[➖](agent:cart-remove?id=garden-deluxe)__~~ - **0** - __[�
 |---|---|
 | `__[🤍](agent:like?id=…)__` | the product is not a favourite; tapping it likes it |
 | `__[❤️](agent:unlike?id=…)__` | the product is a favourite; tapping it removes the like |
-| `__[➖](agent:cart-remove?id=…)__ - **N** - __[➕](agent:cart-add?id=…)__` | the stepper: how many are in the cart, with one less and one more |
+| `__[➖](agent:cart-remove?id=…)__ \| **N** \| __[➕](agent:cart-add?id=…)__` | the stepper: how many are in the cart, with one less and one more |
 | `~~__[➖](…)__~~` | the minus when the cart holds none: nothing to remove |
 
 **Why each marker**
 - `### ` with no title makes one white card per product; the cards are written alike, so they grid three across and stack on a phone. `repetition.md`
 - The photo leads at `5:4`, and the same params go on every card. Its alt slot is the top of the card, drawn on the photo: the product's label chip first (`✨ New`, `🔥 Offer`, `⏳ Limited edition`, `👑 Chef's Pick`, spelled exactly so the theme colours it, or nothing), then ` ... ` and the like button at the far corner. `+++++` gives the photo its height. `images.md`
-- The name is in the Lead tier; the price is the card's Display number at the far edge. A product on offer shows its old price struck before it: `~~$13.90~~ - ___$11.90___`.
+- The name is in the Lead tier; the price is the card's Display number at the far edge. A product on offer shows its old price struck before it: `~~$13.90~~ | ___$11.90___`.
 - The whole card is wrapped in `[ … ](agent:product?id=…)`, so a tap anywhere on it opens the product's page. The heart and the stepper inside it stay their own buttons: the innermost target wins. `elements.md`
 - `**⭐**` and `**⏱️**` are the small glyphs beside their captions: the rating with its review count, and the delivery time as a range.
-- `---` draws the light rule; under it, the calories as a caption and the stepper at the far edge. The stepper is the same on every card, with ` - ` between its three pieces, and the number is what the cart holds now, `0` included. The host updates every stepper and like by itself when the user taps one, so never send the page again just to change a number. `MEANINGS.md`
+- `---` draws the light rule; under it, the calories as a caption and the stepper at the far edge. The stepper is the same on every card, with ` | ` between its three pieces, and the number is what the cart holds now, `0` included. The host updates every stepper and like by itself when the user taps one, so never send the page again just to change a number. `MEANINGS.md`
 - The stepper is bare, `agent:cart-add?id=classic-smash`: with no `&size=` it is the product's default size, the one whose price the card shows. The ➕ ➖ and 🤍 ❤️ taps are the app's and cost no turn, so they stay buttons, though md2ui would write a held count for a quantity that comes back to you.
-- `***` closes the run; "View more" is the main action under it, centred.
+- `<<<` closes the run; "View more" is the main action under it, centred.
 
 ## theme/product-details
 
@@ -806,42 +825,43 @@ quantity chosen on the page and sent in one turn. **Not for:** several products 
 what is in the cart (`cart`).
 
 ```markdown
-___
+[
 ![Classic Smash](https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1200&md2ui.aspect_ratio=1:1&md2ui.min_width=300&md2ui.corner_radius=28)
-::: 1 >
+||| 0.8 >
 `👑 Chef's Pick` ... __[🤍](agent:like?id=classic-smash)__
 # Classic Smash
-**⭐** __4.8__ _1,240 reviews_ - **⏱️** _15–20 min_ - **🔥** _690 kcal_
+**⭐** __4.8__ _1,240 reviews_ | **⏱️** _15–20 min_ | **🔥** _690 kcal_
 +++
 ___$9.50___
 +++
 Two smashed beef patties with crispy edges, American cheese, white onion, pickles and house sauce on a toasted potato bun.
 
+[
 _Ingredients_
 `Beef` `American cheese` `Onion` `Pickles` `House sauce` `Potato bun`
 +++
 _Size_
 *[Single](agent:size?id=classic-smash&size=single&md2ui.choice=size)* | [Double](agent:size?id=classic-smash&size=double&md2ui.choice=size) | *[Triple](agent:size?id=classic-smash&size=triple&md2ui.choice=size)*
+]
 
 Quantity: ➖ [1/9] ➕
 
 [Add to cart](agent:add?id=classic-smash&size=double&md2ui.commit=1)
-:::1.2
-___
-***
+]
 
 ## Goes well with
 
-- ![Crispy Fries](https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?w=200&md2ui.max_width=64&md2ui.aspect_ratio=1:1&md2ui.corner_radius=16) - [`Crispy Fries`](agent:product?id=crispy-fries) : **$3.90** ... ~~__[➖](agent:cart-remove?id=crispy-fries)__~~ - **0** - __[➕](agent:cart-add?id=crispy-fries)__
-- ![Cookies & Cream Shake](https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=200&md2ui.max_width=64&md2ui.aspect_ratio=1:1&md2ui.corner_radius=16) - [`Cookies & Cream Shake`](agent:product?id=cookie-shake) : **$5.90** ... ~~__[➖](agent:cart-remove?id=cookie-shake)__~~ - **0** - __[➕](agent:cart-add?id=cookie-shake)__
+- ![Crispy Fries](https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?w=200&md2ui.max_width=64&md2ui.aspect_ratio=1:1&md2ui.corner_radius=16) | [`Crispy Fries`](agent:product?id=crispy-fries) : **$3.90** ... ~~__[➖](agent:cart-remove?id=crispy-fries)__~~ | **0** | __[➕](agent:cart-add?id=crispy-fries)__
+- ![Cookies & Cream Shake](https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=200&md2ui.max_width=64&md2ui.aspect_ratio=1:1&md2ui.corner_radius=16) | [`Cookies & Cream Shake`](agent:product?id=cookie-shake) : **$5.90** ... ~~__[➖](agent:cart-remove?id=cookie-shake)__~~ | **0** | __[➕](agent:cart-add?id=cookie-shake)__
 ```
 
 **Why each marker**
-- `___` above and below holds the row: the photo beside the details in wide space and above them on a phone (`::: 1 >`); `:::1.2` gives the details a little more room. `structure.md`
+- `[` … `]` holds the row: the photo beside the details in wide space and above them on a phone (`||| 0.8 >`). The weight is the photo's, against the details' 1: the details get a little more room. `structure.md`
+- `[` … `]` inside the row holds the ingredients and the size as one group in the details: the `_Ingredients_` caption over their tags, `+++`, then the `_Size_` label over its options.
 - The photo is large, `1:1`, rounded, with a `min_width` so it never shrinks to a thumbnail.
 - The first line is the label chip (or nothing) and the like button at the far edge, `🤍` or `❤️` as the product is liked now.
-- `# ` is the product's name. Under it, the small star with the score and review count, the delivery time and the calories, ` - ` between them.
-- The price is the page's one Display number, at the size shown; a product on offer shows the old price struck beside it: `___$11.90___ - ~~$13.90~~`. It stays the shown size's until the press: the page is not sent again for a held choice.
+- `# ` is the product's name. Under it, the small star with the score and review count, the delivery time and the calories, ` | ` between them.
+- The price is the page's one Display number, at the size shown; a product on offer shows the old price struck beside it: `___$11.90___ | ~~$13.90~~`. It stays the shown size's until the press: the page is not sent again for a held choice.
 - The description is the product's own, then the ingredients as tags under a caption.
 - `_Size_` is the choice's label, on its own line above its options. Each option is a link with `md2ui.choice=size`, the size shown the main variant and the others `*…*`; ` | ` between them draws one segmented control. Burgers come Single, Double, Triple; shakes Regular, Large; a side or a combo has no size row. A tap moves the choice on the page and sends nothing.
 - `Quantity: ➖ [1/9] ➕` is a count: whole numbers from 0 to 9 between ➖ and ➕, starting at 1. Its taps send nothing either; the label before the colon is what the press reports.
@@ -862,8 +882,10 @@ description: A compact card for an order already placed, with its status badge, 
 ```markdown
 ## {#track-1}
 
-*🛵* - ***[`On the way`](feed:stage-BS-1042)*** : _Order BS-1042 • arriving around [7:42 PM](feed:arrives-BS-1042)_ ... **[Track order](agent:order-status?id=BS-1042)**
+[
+*🛵* | ***[`On the way`](feed:stage-BS-1042)*** : _Order BS-1042 • arriving around [7:42 PM](feed:arrives-BS-1042)_ ... **[Track order](agent:order-status?id=BS-1042)**
 Progress: 75%
+]
 ```
 
 | Write | Means |

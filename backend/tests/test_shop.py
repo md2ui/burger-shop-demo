@@ -137,8 +137,8 @@ def test_the_arrival_estimate_moves_like_a_delivery_estimate(clock):
 
 # --- pages ---------------------------------------------------------------------------
 def test_stepper_and_like_spellings():
-    assert pages.stepper("x", 0) == "~~__[➖](agent:cart-remove?id=x)__~~ - **0** - __[➕](agent:cart-add?id=x)__"
-    assert pages.stepper("x", 2) == "__[➖](agent:cart-remove?id=x)__ - **2** - __[➕](agent:cart-add?id=x)__"
+    assert pages.stepper("x", 0) == "~~__[➖](agent:cart-remove?id=x)__~~ | **0** | __[➕](agent:cart-add?id=x)__"
+    assert pages.stepper("x", 2) == "__[➖](agent:cart-remove?id=x)__ | **2** | __[➕](agent:cart-add?id=x)__"
     assert pages.like("x", True) == "__[❤️](agent:unlike?id=x)__"
 
 
@@ -244,14 +244,14 @@ def test_fresh_home_takes_the_agents_words(shop):
     md, failed = pages.draw(shop, FRESH_HOME)
     assert failed == []
     assert "___Good evening, hungry?___" in md and "_Wednesday treat?_" in md and "Your usual is one tap away." in md
-    assert "[Try the Smokehouse](agent:product?id=smokehouse)" in md and "*[" not in md.split("::: 1 >")[0]
+    assert "[Try the Smokehouse](agent:product?id=smokehouse)" in md and "*[" not in md.split("||| 1 >")[0]
     orders = md.split("## Your orders")[1].split("## Recommended")[0]
     assert "__Last order BS-1040__" in orders and "__Same again for Friday?__" in orders
     assert "_[Order again](agent:reorder?id=BS-1040)_" in orders
     assert md.index("## Your orders") < md.index("## Recommended for you")
-    assert "photo-1767065703793" in md.split("***")[0]  # the Smokehouse photo in the band
+    assert "photo-1767065703793" in md.split("<<<")[0]  # the Smokehouse photo in the band
     assert [int(n) for n in re.findall(r"\{#offer-(\d)\}", md)] == [1, 2, 3]
-    assert md.count("\n***\n") >= 2  # the band and the row of cards are both closed
+    assert md.count("\n<<<\n") >= 2  # the band and the row of cards are both closed
     assert "**[Add one](agent:cart-add?id=classic-smash)**" in md and "**[Get the box](agent:offer?id=box-deal)**" in md
     recommended = md.split("## Recommended for you")[1].split("## ")[0]
     assert "classic-smash" not in recommended and "double-pickle" not in recommended  # featured above
@@ -380,7 +380,7 @@ def test_an_order_keeps_its_sizes_and_reorders_them(shop):
 # --- spellings with sizes --------------------------------------------------------------
 def test_sized_stepper_spellings():
     assert pages.stepper("x", 1, {"size": "triple"}) == (
-        "__[➖](agent:cart-remove?id=x&size=triple)__ - **1** - __[➕](agent:cart-add?id=x&size=triple)__")
+        "__[➖](agent:cart-remove?id=x&size=triple)__ | **1** | __[➕](agent:cart-add?id=x&size=triple)__")
     assert pages.stepper("x", 0, {}) == pages.stepper("x", 0)
 
 
@@ -389,7 +389,7 @@ def test_cart_rows_spell_their_size(shop):
     shop.set_qty("crispy-fries", 1)
     md = pages.cart(shop)
     assert ("[`Classic Smash`](agent:product?id=classic-smash&size=triple) : `Burger` *`Triple`* : **$12.00** ... "
-            "__[➖](agent:cart-remove?id=classic-smash&size=triple)__ - **1** - ") in md
+            "__[➖](agent:cart-remove?id=classic-smash&size=triple)__ | **1** | ") in md
     assert "[`Crispy Fries`](agent:product?id=crispy-fries) : `Side` : **$3.90** ... __[➖](agent:cart-remove?id=crispy-fries)__" in md
     shop.set_qty("classic-smash", 1)  # the default size is spelled too
     assert "agent:cart-add?id=classic-smash&size=double)" in pages.cart(shop)
@@ -401,21 +401,17 @@ def test_product_page_at_a_size(shop):
     assert failed == [] and "___$12.00___" in md
     assert ("_Size_\n*[Single](agent:size?id=classic-smash&size=single&md2ui.choice=size)* | "
             "*[Double](agent:size?id=classic-smash&size=double&md2ui.choice=size)* | "
-            "[Triple](agent:size?id=classic-smash&size=triple&md2ui.choice=size)\n\nQuantity: ➖ [1/9] ➕\n\n"
+            "[Triple](agent:size?id=classic-smash&size=triple&md2ui.choice=size)\n]\n\nQuantity: ➖ [1/9] ➕\n\n"
             "[Add to cart](agent:add?id=classic-smash&size=triple&md2ui.commit=1)\n") in md
     assert "agent:cart-add?id=classic-smash" not in md  # the form holds the quantity: no stepper for it
     assert "agent:cart-add?id=crispy-fries)" in md  # the rows under it keep their steppers
     md = pages.product_page(shop, "bacon-bbq", "double")  # on offer: both prices move with the size
-    assert "___$13.90___ - ~~$15.90~~" in md
+    assert "___$13.90___ | ~~$15.90~~" in md
     side = pages.product_page(shop, "crispy-fries")
     assert "_Size_" not in side and "[Add to cart](agent:add?id=crispy-fries&md2ui.commit=1)" in side
     assert "no size 'large'" in failure(shop, "{{product classic-smash size=large}}")
 
 
-@pytest.mark.xfail(strict=True, reason=(
-    "the patterns follow the new md2ui syntax (` | ` cuts, `|||` rows) while backend/pages.py "
-    "still writes the syntax of the pinned md2ui release; the backend moves when the app "
-    "upgrades md2ui"))
 def test_the_product_pattern_is_what_the_page_draws(shop):
     text = (THEME.parent / "patterns" / "product-details.md").read_text()
     example = re.search(r"```markdown\n(.*?)\n```", text, re.S).group(1)

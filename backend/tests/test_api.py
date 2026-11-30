@@ -128,7 +128,7 @@ def test_taps_patch_the_page_and_reach_the_agent_as_notes(api, monkeypatch):
         frames = w.tap("cart-add", id="classic-smash")
         assert frames[0]["t"] == "m" and frames[0]["r"] == first  # redrawn in place
         assert w.cart()["total_label"] == "$12.49"
-        assert "__[➖](agent:cart-remove?id=classic-smash)__ - **1** -" in w.page
+        assert "__[➖](agent:cart-remove?id=classic-smash)__ | **1** |" in w.page
         w.tap("like", id="double-pickle")
         assert "agent:unlike?id=double-pickle" in w.page
         assert len(fake.requests) == 1  # neither tap woke the agent
@@ -345,7 +345,7 @@ def test_the_home_is_written_once_a_session(api, monkeypatch):
     assert api.post("/api/home", json={"conversation_id": cid}).json()["fresh"] is False and w.calls == 1  # no writer call
     md = shown(cid)
     assert "___Good evening, hungry?___" in md and "Same again tonight?" in md
-    assert "__[➖](agent:cart-remove?id=bacon-bbq)__ - **1** -" in md  # its live parts are live
+    assert "__[➖](agent:cart-remove?id=bacon-bbq)__ | **1** |" in md  # its live parts are live
     assert open_home(api)[1] and w.calls == 2  # another session writes its own
 
 
@@ -555,5 +555,5 @@ def test_a_sized_tap_on_the_cart_page_patches_only_its_row(api, monkeypatch):
     rows = [b for _a, b in changed if b.startswith("- ")]
     assert len(rows) == 1 and "*`Triple`*" in rows[0] and "**2**" in rows[0] and "**$24.00**" in rows[0]
     double = next(l for l in after if "*`Double`*" in l)
-    assert double in before and "- **1** -" in double  # the Double row is untouched
+    assert double in before and "| **1** |" in double  # the Double row is untouched
     assert main.shop.cart == {"classic-smash?size=double": 1, "classic-smash?size=triple": 2}

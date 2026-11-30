@@ -56,7 +56,7 @@ def stepper(product_id: str, qty: int, options: dict[str, str] | None = None) ->
     minus = f"__[➖](agent:cart-remove?id={line})__"
     if qty <= 0:
         minus = f"~~{minus}~~"
-    return f"{minus} - **{qty}** - __[➕](agent:cart-add?id={line})__"
+    return f"{minus} | **{qty}** | __[➕](agent:cart-add?id={line})__"
 
 
 def like(product_id: str, liked: bool) -> str:
@@ -81,7 +81,7 @@ def card(shop: Shop, p: dict) -> str:
     """One product card. The whole card opens the product; the heart and the stepper
     inside it stay their own buttons (the innermost target wins, md2ui ADR-404)."""
     top = f"{chip(p)} ... {like(p['id'], p['id'] in shop.likes)}".strip()
-    price = (f"~~{money(p['was_price'])}~~ - " if p["was_price"] else "") + f"___{money(p['price'])}___"
+    price = (f"~~{money(p['was_price'])}~~ | " if p["was_price"] else "") + f"___{money(p['price'])}___"
     return "\n".join([
         "### ",
         "[",
@@ -90,7 +90,7 @@ def card(shop: Shop, p: dict) -> str:
         "+++++",
         f"]({img_card(p)})",
         f"__{p['name']}__ ... {price}",
-        f"**⭐** {p['rating']} _({p['reviews']:,})_ - **⏱️** _{delivery_range(p)}_",
+        f"**⭐** {p['rating']} _({p['reviews']:,})_ | **⏱️** _{delivery_range(p)}_",
         "---",
         f"_{p['calories']:,} kcal_ ... {stepper(p['id'], shop.qty(p['id']))}",
         f"](agent:product?id={p['id']})",
@@ -98,7 +98,7 @@ def card(shop: Shop, p: dict) -> str:
 
 
 def cards(shop: Shop, products: list[dict]) -> str:
-    return "\n\n".join(card(shop, p) for p in products) + "\n\n***"
+    return "\n\n".join(card(shop, p) for p in products) + "\n\n<<<"
 
 
 def row(shop: Shop, p: dict) -> str:
@@ -107,7 +107,7 @@ def row(shop: Shop, p: dict) -> str:
         parts.append(chip(p))
     price = f"**{money(p['price'])}**" + (f" ~~{money(p['was_price'])}~~" if p["was_price"] else "")
     parts.append(price)
-    return f"- ![{alt(p['name'])}]({img_row(p)}) - " + " : ".join(parts) + f" ... {stepper(p['id'], shop.qty(p['id']))}"
+    return f"- ![{alt(p['name'])}]({img_row(p)}) | " + " : ".join(parts) + f" ... {stepper(p['id'], shop.qty(p['id']))}"
 
 
 def rows(shop: Shop, products: list[dict]) -> str:
@@ -120,7 +120,7 @@ def cart_row(shop: Shop, line: dict) -> str:
     p, options = shop.product(line["product_id"]), line["options"]
     name = f"[`{p['name']}`](agent:product?id={p['id']}{options_query(options)})"
     tags = f"`{CATEGORY_TAG[p['category']]}`" + (f" *`{line['options_label']}`*" if options else "")
-    return (f"- ![{alt(p['name'])}]({img_row(p, 72)}) - {name} : {tags} : "
+    return (f"- ![{alt(p['name'])}]({img_row(p, 72)}) | {name} : {tags} : "
             f"**{money(line['line_total'])}** ... {stepper(p['id'], line['quantity'], options)}")
 
 
@@ -134,9 +134,11 @@ def summary(cart: dict, first: str = "Subtotal") -> str:
     return "\n".join([
         "## {#summary-1}",
         "",
+        "[",
         f"{head} ... **{money(cart['subtotal'])}**",
         f"Delivery ... {delivery_value(cart)}",
         f"__Total__ ... ___{money(cart['total'])}___",
+        "]",
     ])
 
 
@@ -187,17 +189,18 @@ def headline(shop: Shop, greeting: str | None = None, line: str | None = None, k
     return "\n".join([
         "# {#headline-1}",
         "",
-        "___",
+        ";;;",
+        "[",
         top,
         f"___{words(greeting, 70) or h['title']}___",
         words(line, 160) or h["subtitle"],
         "+++",
         buttons,
-        "::: 1 >",
+        "]",
+        "||| 1 >",
         f"![{alt(picture_alt)}]({photo}?w=900&md2ui.aspect_ratio=4:3&md2ui.min_width=260&md2ui.corner_radius=24)",
-        ":::1",
-        "___",
-        "***",
+        "|||1",
+        "<<<",
     ])
 
 
@@ -223,19 +226,21 @@ def offer_card(shop: Shop, n: int, product: str | None = None, promo: str | None
                                     "cta": pr["cta"], "action": f"offer?id={pr['id']}"}
     return "\n".join([
         f"### {{#offer-{n}}}",
+        "[",
         f"_{words(kicker, 40) or base['kicker']}_",
         f"___{words(title, 40) or base['title']}___",
         f"`{words(chip, 28) or base['chip']}`",
         f"**[{words(cta, 22) or base['cta']}]({action_link(action, base['action'], PRODUCT_ACTIONS)})**",
-        "::: 1",
+        "]",
+        "||| 1",
         f"![{alt(words(title, 40) or base['title'])}]({image}?w=600&md2ui.aspect_ratio=1:1&md2ui.max_width=88"
         "&md2ui.min_width=88&md2ui.corner_radius=44)",
-        ":::0",
+        "|||0",
     ])
 
 
 def offer_cards(shop: Shop) -> str:
-    return "\n\n".join(offer_card(shop, i, promo=pr["id"]) for i, pr in enumerate(shop.promotions()[:3], 1)) + "\n\n***"
+    return "\n\n".join(offer_card(shop, i, promo=pr["id"]) for i, pr in enumerate(shop.promotions()[:3], 1)) + "\n\n<<<"
 
 
 def track_card(shop: Shop, order: Order, level: str = "##") -> str:
@@ -245,9 +250,11 @@ def track_card(shop: Shop, order: Order, level: str = "##") -> str:
     return "\n".join([
         f"{level} {{#track-1}}",
         "",
-        f"*{v['badge']}* - {stage_chip(v)} : _Order {v['order_id']} • arriving around {arrival(v)}_ ... "
+        "[",
+        f"*{v['badge']}* | {stage_chip(v)} : _Order {v['order_id']} • arriving around {arrival(v)}_ ... "
         f"**[Track order](agent:order-status?id={v['order_id']})**",
         f"{PROGRESS}: {v['progress']}%",
+        "]",
     ])
 
 
@@ -262,7 +269,7 @@ def order_card(shop: Shop, o: Order, prefix: str = "Order") -> str:
     names = ", ".join(l["name"] for l in v["lines"][:2]) + (" and more" if len(v["lines"]) > 2 else "")
     return "\n".join([
         "- [",
-        f"  {STATUS_BADGE[v['status']]} - __{prefix} {v['order_id']}__ ... **{money(v['total'])}**",
+        f"  {STATUS_BADGE[v['status']]} | __{prefix} {v['order_id']}__ ... **{money(v['total'])}**",
         f"  _{v['placed']} • {items_label(v['item_count'])} • {names}_ ... {STATUS_CHIP[v['status']]}",
         f"  ](agent:order-status?id={v['order_id']})",
     ])
@@ -279,14 +286,14 @@ def orders_section(shop: Shop, note: str | None = None) -> str:
     delivered = next((o for o in history if shop.order_view(o)["status"] == "delivered"), None)
     out = ["## Your orders ... [`See all`](agent:orders)", ""]
     if running:
-        out += [track_card(shop, running, "###"), "", "***", ""]
+        out += [track_card(shop, running, "###"), "", "<<<", ""]
     if last:
         out += [order_card(shop, last, "Last order"), ""]
     if delivered:
         items = [l["name"] for l in delivered.lines]
         listed = ", ".join(items[:-1]) + f" and {items[-1]}" if len(items) > 1 else items[0]
-        out += ["#### ", f"🔁 - __{words(note, 80) or 'Fancy your usual again?'}__ : _{listed}_ ... "
-                f"_[Order again](agent:reorder?id={delivered.id})_", "", "***"]
+        out += ["#### ", f"🔁 | __{words(note, 80) or 'Fancy your usual again?'}__ : _{listed}_ ... "
+                f"_[Order again](agent:reorder?id={delivered.id})_", "", "<<<"]
     return "\n".join(out).rstrip()
 
 
@@ -383,33 +390,35 @@ def product_page(shop: Shop, product_id: str, size: str | None = None) -> str:
     options = shop.options(product_id, {"size": size} if size else None)
     delta = unit_price(p, options) - p["price"]
     price = (f"___{money(p['price'] + delta)}___"
-             + (f" - ~~{money(p['was_price'] + delta)}~~" if p["was_price"] else ""))
+             + (f" | ~~{money(p['was_price'] + delta)}~~" if p["was_price"] else ""))
     top = f"{chip(p)} ... {like(p['id'], p['id'] in shop.likes)}".strip()
     tags = " ".join(f"`{i}`" for i in p["ingredients"])
     pairs = shop.pairs_with(product_id)
     shown = options.get("size", "")
-    buy = size_choice(p, shown) + ["Quantity: ➖ [1/9] ➕", "",
-                                   f"[Add to cart](agent:add?id={p['id']}{options_query(options)}&md2ui.commit=1)"]
+    quantity = "Quantity: ➖ [1/9] ➕"
+    add = f"[Add to cart](agent:add?id={p['id']}{options_query(options)}&md2ui.commit=1)"
+    # The ingredients and the size picker are one group, the quantity under it; with no
+    # sizes, the quantity joins the ingredients' group in the size picker's place.
+    size_part = size_choice(p, shown)[:2]
+    form = ["+++", *size_part, "]", "", quantity, "", add] if size_part else ["+++", quantity, "]", "", add]
     return "\n".join([
-        "___",
+        "[",
         f"![{alt(p['name'])}]({img_hero(p)})",
-        "::: 1 >",
+        "||| 0.8 >",
         top,
         f"# {p['name']}",
-        f"**⭐** __{p['rating']}__ _{p['reviews']:,} reviews_ - **⏱️** _{delivery_range(p)}_ - "
+        f"**⭐** __{p['rating']}__ _{p['reviews']:,} reviews_ | **⏱️** _{delivery_range(p)}_ | "
         f"**🔥** _{p['calories']:,} kcal_",
         "+++",
         price,
         "+++",
         p["description"],
         "",
+        "[",
         "_Ingredients_",
         tags,
-        "+++",
-        *buy,
-        ":::1.2",
-        "___",
-        "***",
+        *form,
+        "]",
         "",
         "## Goes well with",
         "",
@@ -428,7 +437,7 @@ def cart(shop: Shop) -> str:
         "",
         summary(c),
         "",
-        "***",
+        "<<<",
         "",
         "[Checkout](agent:checkout) *[Keep shopping](agent:catalog)*",
     ])
@@ -442,13 +451,13 @@ def checkout(shop: Shop, address: str | None = None) -> str:
     return "\n".join([
         "# Checkout",
         "",
-        f"- 📍 - __Deliver to__ : _{address}_ ... __[✏️](agent:change-address)__",
-        "- ⏱️ - __Arrives in__ : _about 20 minutes_",
-        "- 💳 - __Payment__ : _Secure payment window_ ... `Test mode`",
+        f"- 📍 | __Deliver to__ : _{address}_ ... __[✏️](agent:change-address)__",
+        "- ⏱️ | __Arrives in__ : _about 20 minutes_",
+        "- 💳 | __Payment__ : _Secure payment window_ ... `Test mode`",
         "",
         summary(c, first="Items"),
         "",
-        "***",
+        "<<<",
         "",
         f"[Pay {money(c['total'])}](agent:checkout) *[Back to cart](agent:cart)*",
     ])
@@ -461,9 +470,11 @@ def success(shop: Shop, order_id: str | None = None) -> str:
         "",
         "*✔️*",
         "",
+        "[",
         "__Payment successful__",
         f"___{money(v['total'])}___",
         f"\"💳\" {v['card']}",
+        "]",
         "",
         "---",
         "",
@@ -536,9 +547,9 @@ def order_status(shop: Shop, order_id: str | None = None) -> str:
     except ShopError:
         return empty(shop, "orders")
     v = shop.order_view(o)
-    updates = [f"- {u['badge']} - __{u['title']}__ : _{u['detail']}_ ... _{u['time']}_" for u in v["updates"]]
-    updates += [f"- ~~{u['badge']}~~ - _{u['title']}_ ... _{u['time']}_" for u in v["upcoming"]]
-    head = ["## {#status-1}", "", f"*{v['badge']}*", ""]
+    updates = [f"- {u['badge']} | __{u['title']}__ : _{u['detail']}_ ... _{u['time']}_" for u in v["updates"]]
+    updates += [f"- ~~{u['badge']}~~ | _{u['title']}_ ... _{u['time']}_" for u in v["upcoming"]]
+    head = ["## {#status-1}", "", f"*{v['badge']}*", "", "["]
     if v["status"] == "cancelled":
         head += [f"___{v['headline']}___", f"{v['cancel_reason']}. {money(v['total'])} went back to {v['card']}.",
                  f"_Order {v['order_id']} • placed {v['placed']} at {v['placed_time']}_"]
@@ -548,6 +559,7 @@ def order_status(shop: Shop, order_id: str | None = None) -> str:
     else:  # running: nothing on the card says the stage but its fed chip, so nothing goes stale
         head += [f"___Order {v['order_id']}___", f"_Arriving around {arrival(v)}_ ... {stage_chip(v)}",
                  f"{PROGRESS}: {v['progress']}%"]
+    head.append("]")
     actions = [f"*[Contact support](agent:support?order={v['order_id']})*"]
     if v["can_cancel"]:
         actions.append(f"*[Cancel order](agent:cancel-order?id={v['order_id']})*")
@@ -592,14 +604,16 @@ def cancel_sheet(shop: Shop, order_id: str) -> str:
     v = shop.order_view(o)
     if not v["can_cancel"]:
         state = "already cancelled" if v["status"] == "cancelled" else f"{v['headline'].lower()}"
-        return "\n".join(["## {#sheet-1}", "", "*⚠️*", "", f"__Order {o.id} can't be cancelled__",
-                          f"It is {state}, so it can no longer be cancelled.", "",
+        return "\n".join(["## {#sheet-1}", "", "*⚠️*", "", "[", f"__Order {o.id} can't be cancelled__",
+                          f"It is {state}, so it can no longer be cancelled.", "]", "",
                           f"[Back to my order](agent:order-status?id={o.id}) *[Contact support](agent:support?order={o.id})*"])
     return "\n".join([
         "## {#sheet-1}", "", "*⚠️*", "",
+        "[",
         f"__Cancel order {o.id}?__",
         stage_chip(v),
-        f"It can be cancelled until a rider picks it up. {money(v['total'])} goes back to {v['card']}.", "",
+        f"It can be cancelled until a rider picks it up. {money(v['total'])} goes back to {v['card']}.",
+        "]", "",
         f"[Cancel order](agent:confirm-cancel?id={o.id}) *[Keep my order](agent:order-status?id={o.id})*",
     ])
 
@@ -625,8 +639,8 @@ def empty(shop: Shop, kind: str = "cart") -> str:
     badge, title, text, actions = EMPTY[kind]
     over = money(shop.cart_view()["free_delivery_over"]).replace(".00", "")
     return "\n".join([
-        "## {#empty-1}", "", f"*{badge}*", "", f"___{title}___", text, "", "+++", "",
-        f"✓ - __Free delivery over {over}__ : _No fees on bigger orders_", "", "+++", "", actions,
+        "## {#empty-1}", "", f"*{badge}*", "", "[", f"___{title}___", text, "]", "", "+++", "",
+        f"✓ | __Free delivery over {over}__ : _No fees on bigger orders_", "", "+++", "", actions,
     ])
 
 
@@ -758,7 +772,7 @@ def registry(shop: Shop) -> Includes:
 def prepare(markdown: str) -> str:
     """The include lines of *markdown* as md2ui draws them: each on a line of its own between
     blank lines, `{{offer …}}` lines numbered in the order written (the theme colours each card
-    by its number) with a `***` closing the row after the last, and the products the band and
+    by its number) with a `<<<` closing the row after the last, and the products the band and
     the cards feature passed to `{{home-rest}}`, so nothing shows twice."""
     lines = markdown.split("\n")
     found = [INCLUDE_LINE.match(line) for line in lines]
@@ -777,7 +791,7 @@ def prepare(markdown: str) -> str:
             line = f"{line[:-2].rstrip()} n={offers.index(i) + 1}}}}}"
         elif m.group("name") in ("home-rest", "for-you") and featured:
             line = f"{line[:-2].rstrip()} featured={featured}}}}}"
-        out += ["", line, ""] + (["***", ""] if offers and i == offers[-1] else [])
+        out += ["", line, ""] + (["<<<", ""] if offers and i == offers[-1] else [])
     return re.sub(r"\n{3,}", "\n\n", "\n".join(out)).strip() + "\n"
 
 
